@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import VetCareIcon from './VetCareIcon';
 import { useAuth } from '../context/AuthContext';
 import MyPets from '../pages/MyPets';
@@ -7,11 +7,13 @@ import HealthHistory from '../pages/HealthHistory';
 import SafetyToxins from '../pages/SafetyToxins';
 import Dashboard from '../pages/Dashboard';
 import AIPetAssistant from '../pages/AIPetAssistant';
+import { hasGuestChat } from '../services/guestChat';
+import { PawPrint, ClipboardList, ShieldCheck, MessageCircle } from 'lucide-react';
 import NearbyVetClinics from '../pages/NearbyVetClinics';
 import AccountSettings from '../pages/AccountSettings';
 import { UserRound, ChevronDown, LogOut } from 'lucide-react';
 
-const publicPages = ['Home', 'About Us', 'Services', 'How It Works', 'Safety & Toxins'];
+const publicPages = ['Home', 'About Us', 'Services', 'How It Works', 'Safety & Toxins', 'AI Pet Assistant'];
 const privatePages = ['Dashboard', 'My Pets', 'Symptom Assessment', 'AI Pet Assistant', 'Health History', 'Safety & Toxins', 'Nearby Veterinary Clinics'];
 
 function Brand({ onClick }) {
@@ -99,11 +101,12 @@ function AuthScreen({ mode, onChangeMode }) {
   );
 }
 
-function PublicPage({ page, goTo }) {
+function PublicPage({ page, goTo, onGuestShortcut }) {
   if (page === 'Login' || page === 'Register') {
     return <AuthScreen mode={page} onChangeMode={goTo} />;
   }
   if (page === 'Safety & Toxins') return <SafetyToxins />;
+  if (page === 'AI Pet Assistant') return <AIPetAssistant onLogin={() => onGuestShortcut('AI Pet Assistant', true)} />;
   if (page === 'About Us') return (
     <section className="mx-auto max-w-4xl px-5 py-14">
       <h1 className="text-4xl font-bold text-green-900">About VetCare Meadow</h1>
@@ -165,13 +168,21 @@ function PublicPage({ page, goTo }) {
           </figure>
         </div>
       </section>
-      <section className="mx-auto grid max-w-5xl gap-4 px-5 py-12 md:grid-cols-3">
+      <section className="mx-auto grid max-w-5xl gap-4 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4" aria-label="Guest shortcuts for pet owners">
         {[
-          ['paw', 'Multiple Pets', 'One account for your dog and cat profiles.'],
-          ['clipboard', 'Observation History', 'Organized owner-reported health notes.'],
-          ['shield', 'Safety First', 'Educational information and emergency reminders.'],
-        ].map(([icon, title, text]) => (
-          <article key={title} className="rounded-2xl bg-white p-6 shadow-sm"><span className="vetcare-feature-icon"><VetCareIcon name={icon} size={25} /></span><h2 className="mt-3 text-xl font-bold text-green-900">{title}</h2><p className="mt-2 text-gray-600">{text}</p></article>
+          { title: 'Multiple Pets', description: 'Manage your dogs and cats.', destination: 'My Pets', Icon: PawPrint, locked: true },
+          { title: 'Observation History', description: 'Keep and review health observations.', destination: 'Health History', Icon: ClipboardList, locked: true },
+          { title: 'Safety First', description: 'Learn about common pet hazards.', destination: 'Safety & Toxins', Icon: ShieldCheck, locked: false },
+          { title: 'AI Pet Assistant', description: 'Ask general questions without logging in.', destination: 'AI Pet Assistant', Icon: MessageCircle, locked: false },
+        ].map(({ title, description, destination, Icon, locked }) => (
+          <button key={title} type="button" onClick={() => onGuestShortcut(destination)}
+            aria-label={locked ? `Log in to open ${title}` : `Open ${title}`}
+            className="group flex h-full min-h-44 flex-col items-start rounded-2xl border border-green-100 bg-white p-6 text-left shadow-sm transition duration-150 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 motion-reduce:transform-none">
+            <span className="rounded-xl bg-green-50 p-3 text-green-800"><Icon size={26} aria-hidden="true" /></span>
+            <span className="mt-5 text-xl font-bold text-green-900">{title}</span>
+            <span className="mt-2 text-sm text-gray-600">{description}</span>
+            <span className="mt-auto pt-3 text-xs font-semibold text-green-700">{locked ? 'Login required' : 'Open feature'} →</span>
+          </button>
         ))}
       </section>
     </main>
@@ -188,6 +199,37 @@ export default function VetCarePortal() {
     setPage(user ? 'Dashboard' : 'Home');
     setLogoutError('');
   }, [user?.id]);
+
+  // A later effect wins over the existing post-login default without deleting its logic.
+  const accountIdentity = user?.id ?? user?._id ?? user?.email ?? null;
+  const guestRedirectRef = useRef({ account: null, page: null });
+  useEffect(() => {
+    if (!accountIdentity) {
+      guestRedirectRef.current = { account: null, page: null };
+      return;
+    }
+    if (guestRedirectRef.current.account !== accountIdentity) {
+      let requested = null;
+      try {
+        requested = sessionStorage.getItem('vetcare-after-login');
+        sessionStorage.removeItem('vetcare-after-login');
+      } catch { /* browser storage may be unavailable */ }
+      guestRedirectRef.current = {
+        account: accountIdentity,
+        page: requested || (hasGuestChat() ? 'AI Pet Assistant' : 'Dashboard'),
+      };
+    }
+    setPage(guestRedirectRef.current.page);
+  }, [accountIdentity]);
+
+  function handleGuestShortcut(destination, requireLogin = false) {
+    if (!requireLogin && (destination === 'Safety & Toxins' || destination === 'AI Pet Assistant')) {
+      setPage(destination);
+      return;
+    }
+    try { sessionStorage.setItem('vetcare-after-login', destination); } catch { /* optional */ }
+    setPage('Login');
+  }
 
   async function handleLogout() {
     setLogoutBusy(true);
@@ -214,7 +256,7 @@ export default function VetCarePortal() {
           </div>
         </nav>
       </header>
-      <PublicPage page={page} goTo={setPage} />
+      <PublicPage page={page} goTo={setPage} onGuestShortcut={handleGuestShortcut} />
       <footer className="border-t border-green-100 bg-white px-5 py-6 text-center text-sm text-gray-600">VetCare Meadow · Educational student prototype · Not a substitute for veterinary care.</footer>
     </div>
   );

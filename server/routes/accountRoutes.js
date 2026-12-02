@@ -8,6 +8,7 @@ const Session = require('../models/Session');
 const Pet = require('../models/Pet');
 const HealthRecord = require('../models/HealthRecord');
 const AssessmentDraft = require('../models/AssessmentDraft');
+const PetChat = require('../models/PetChat');
 const { clearSessionCookie } = require('../middleware/auth');
 
 // Mounted under /api/account with requireAuth and requireCsrf in server.js.
@@ -70,6 +71,7 @@ router.delete('/me', sensitiveLimiter, async (req, res, next) => {
         const owner = user._id;
         await HealthRecord.deleteMany({ owner }).session(session);
         await AssessmentDraft.deleteMany({ owner }).session(session);
+        await PetChat.deleteMany({ owner }).session(session);
         await Pet.deleteMany({ owner }).session(session);
         await Session.deleteMany({ user: owner }).session(session);
         const deleted = await User.deleteOne({ _id: owner }).session(session);

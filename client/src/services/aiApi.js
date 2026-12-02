@@ -6,6 +6,6 @@ export function runAiAssessment(observation) {
 export function saveAiAssessment(draftId) {
   return apiRequest(`/api/ai/assessment/${encodeURIComponent(draftId)}/save`, { method: 'POST' });
 }
-export function sendPetAssistant(messages) {
-  return apiRequest('/api/ai/assistant', { method: 'POST', body: JSON.stringify({ messages, consent: true }) });
+export function sendPetAssistant(messages, { guest = false } = {}) {
+  return apiRequest((guest ? '/api/public-ai/assistant' : '/api/ai/assistant'), { method: 'POST', body: JSON.stringify({ messages, consent: true }) });
 }

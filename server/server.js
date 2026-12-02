@@ -10,6 +10,8 @@ const petRoutes = require('./routes/petRoutes');
 const healthRecordRoutes = require('./routes/healthRecordRoutes');
 const pdfRoutes = require('./routes/pdfRoutes');
 const aiRoutes = require('./routes/aiRoutes');
+const publicPetAssistantRoutes = require('./routes/publicPetAssistantRoutes');
+const petChatRoutes = require('./routes/petChatRoutes');
 const clinicRoutes = require('./routes/clinicRoutes');
 const path = require('node:path');
 
@@ -33,6 +35,8 @@ app.use('/api/pets', requireAuth, requireCsrf, petRoutes);
 app.use('/api/health-records', requireAuth, requireCsrf, healthRecordRoutes);
 app.use('/api/reports', requireAuth, pdfRoutes);
 app.use('/api/ai', requireAuth, requireCsrf, aiRoutes);
+app.use('/api/public-ai', publicPetAssistantRoutes);
+app.use('/api/pet-chat', requireAuth, requireCsrf, petChatRoutes);
 app.use('/api/clinics', requireAuth, clinicRoutes);
 if (process.env.NODE_ENV === 'production') {
   const frontendDir = path.join(__dirname, '..', 'client', 'dist');
