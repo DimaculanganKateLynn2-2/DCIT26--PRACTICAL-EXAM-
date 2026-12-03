@@ -2,8 +2,8 @@
 import { useState } from "react";
 import SymptomChecker from "./pages/SymptomChecker";
 import SafetyToxins from "./pages/SafetyToxins";
-import MyPets from "./pages/MyPets";
-import HealthHistory from "./pages/HealthHistory";
+import PetManagement from "./pages/PetManagement";
+import NearbyVetClinics from "./pages/NearbyVetClinics";
 
 function App() {
   const [page, setPage] = useState("Home");
@@ -13,7 +13,7 @@ const navigation = [
   "Symptom Checker",
   "Safety & Toxins",
   "My Pets",
-  "Health History",
+  "Nearby Veterinary Clinics",
   "About Us",
 ];
 
@@ -180,14 +180,13 @@ const navigation = [
               </p>
             </div>
 
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=emergency+veterinary+clinic"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => changePage('Nearby Veterinary Clinics')}
               className="shrink-0 rounded-xl bg-red-600 px-6 py-4 text-center font-bold text-white hover:bg-red-700"
             >
               📍 Search Vet Clinics
-            </a>
+            </button>
           </section>
 
           <p className="text-center text-sm text-gray-500">
@@ -196,14 +195,14 @@ const navigation = [
             or treatment.
           </p>
         </main>
-         ) : page === "Symptom Checker" ? (
+         ) : page === "Nearby Veterinary Clinics" ? (
+  <NearbyVetClinics />
+) : page === "Symptom Checker" ? (
   <SymptomChecker />
 ) : page === "Safety & Toxins" ? (
   <SafetyToxins />
 ) : page === "My Pets" ? (
-  <MyPets />
-) : page === "Health History" ? (
-    <HealthHistory />
+  <PetManagement onAssessSymptoms={() => changePage("Symptom Checker")} />
     ) : (
         <main className="mx-auto min-h-[60vh] max-w-7xl px-6 py-12">
 

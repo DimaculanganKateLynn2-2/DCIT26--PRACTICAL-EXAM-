@@ -9,7 +9,7 @@ const warningPattern = /\b(?:can't breathe|cannot breathe|not breathing|seizures
 const normalize = items => (Array.isArray(items) ? items : []).filter(m =>
   m && ['user', 'assistant'].includes(m.role) && typeof m.text === 'string' && m.text.trim()).slice(-30);
 
-export default function AIPetAssistant({ onLogin }) {
+export default function AIPetAssistant({ onLogin, onFindClinic }) {
   const { user } = useAuth();
   const [messages, setMessages] = useState(() => getGuestChat());
   const [accountMessages, setAccountMessages] = useState([]);
@@ -123,7 +123,7 @@ export default function AIPetAssistant({ onLogin }) {
   return <main className="mx-auto max-w-4xl px-5 py-10">
     <div className="flex items-center gap-3"><MessageCircle className="text-green-700" size={28} aria-hidden="true" />
       <h1 className="text-3xl font-bold text-green-900 sm:text-4xl">AI Pet Assistant</h1></div>
-    <p className="mt-3 text-gray-600">General educational pet-care questions. This is not a diagnosis tool and does not connect you to a veterinarian.</p>
+    <p className="mt-3 text-gray-600">Ask about dog and cat behavior, everyday care, training, nutrition basics, and fun facts. For symptoms, get general educational guidance—not a diagnosis.</p>
     <div className="mt-5 flex gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950">
       <ShieldAlert className="mt-0.5 shrink-0" aria-hidden="true" size={20} />
       <p>Seek prompt veterinary care for serious signs. Do not give medicines, induce vomiting, or attempt risky treatment based on AI responses.</p>
@@ -161,7 +161,7 @@ export default function AIPetAssistant({ onLogin }) {
           placeholder="Ask about dog or cat care, symptoms to discuss with a vet, or preparing for an appointment..." className="w-full rounded-xl border border-gray-300 p-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-700" />
         <label className="flex items-start gap-3 text-sm text-gray-700">
           <input type="checkbox" className="mt-1" checked={consent} onChange={event => setConsent(event.target.checked)}/>
-          <span>I consent to sending my demo messages to Google's Gemini API. The free tier may use data to improve its services; I will not submit private or sensitive information.</span>
+          <span>I consent to sending my messages to Google's Gemini API. The free tier may use data to improve its services; I will not submit private or sensitive information.</span>
         </label>
         {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
         {notice && <p role="status" className="rounded-lg bg-green-50 p-3 text-sm text-green-800">{notice}</p>}
@@ -173,10 +173,10 @@ export default function AIPetAssistant({ onLogin }) {
       {messages.length > 0 && <button type="button" onClick={clearConversation} disabled={busy || loadingChat}
         className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-red-700 hover:underline disabled:opacity-50"><Trash2 size={15} aria-hidden="true"/> Clear conversation</button>}
     </section>
-    <a href="https://www.google.com/maps/search/?api=1&query=veterinary+clinics" target="_blank" rel="noopener noreferrer"
+    <button type="button" onClick={onFindClinic}
       className="mt-5 inline-flex items-center gap-2 rounded-xl border border-green-700 px-4 py-3 font-semibold text-green-900 transition-colors hover:bg-green-50">
-      <Stethoscope size={19} aria-hidden="true"/> Find a real veterinary clinic
-    </a>
+      <Stethoscope size={19} aria-hidden="true"/> Find a veterinary clinic in VetCare Meadow
+    </button>
     <p className="mt-3 text-xs text-gray-500">Guest messages remain in this tab only. Saved account chat is separate from Health History. Vet consultations are handled by independent clinics.</p>
   </main>;
 }

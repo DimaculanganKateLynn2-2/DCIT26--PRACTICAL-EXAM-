@@ -1,0 +1,256 @@
+/* VetCare Meadow — Pet Hub UI Refresh.
+   Presentation only; all selectors scoped under .vetcare-pet-hub. */
+.vetcare-pet-hub {
+  --pet-forest: #104b32;
+  --pet-green: #166b45;
+  --pet-accent: #168451;
+  --pet-border: #d9eade;
+  --pet-soft: #f4faf5;
+  --pet-ink: #203c2d;
+  --pet-muted: #667b6b;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--pet-ink);
+}
+.vetcare-pet-hub :is(button, input, textarea, select) { font: inherit; }
+.vetcare-pet-hub :is(button, a, input, select, textarea):focus-visible { outline: 3px solid #279d63; outline-offset: 2px; }
+.vetcare-pet-hub button:disabled { opacity: .55; cursor: not-allowed; transform: none !important; }
+.vetcare-pet-hub .pet-hub-kicker,
+.vetcare-pet-hub .pet-hub-eyebrow { display: flex; align-items: center; gap: .4rem; font-size: .71rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1d7d52; }
+.vetcare-pet-hub .pet-hub-hero {
+  display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
+  padding: clamp(1.4rem, 3.8vw, 2.3rem); border-radius: 1.7rem;
+  background: radial-gradient(circle at 93% 8%,rgba(140,215,152,.47),transparent 43%),linear-gradient(113deg,#effaf0 0%,#e0f4e7 54%,#eefaf1 100%);
+  border: 1px solid #c6e6d1; box-shadow: 0 12px 34px rgba(20,75,48,.07); overflow: hidden;
+}
+.vetcare-pet-hub .pet-hub-hero-copy { max-width: 690px; min-width: 0; }
+.vetcare-pet-hub .pet-hub-hero h1 { margin: .66rem 0 .6rem; font-size: clamp(1.9rem,3.8vw,2.85rem); line-height: 1.15; letter-spacing: -.04em; font-weight: 800; color: var(--pet-forest); }
+.vetcare-pet-hub .pet-hub-hero-dot { color: #348c5d; }
+.vetcare-pet-hub .pet-hub-hero p { color: #486956; max-width: 57ch; line-height: 1.65; font-size: .94rem; }
+.vetcare-pet-hub .pet-hub-hero-details { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 1.4rem; }
+.vetcare-pet-hub .pet-hub-hero-details span { color: #397650; display:flex; align-items:center; gap: .4rem; font-size: .76rem; font-weight:700; }
+.vetcare-pet-hub .pet-hub-hero-actions { display:flex; align-items:center; flex-direction:column; gap:.75rem; min-width: 200px; }
+.vetcare-pet-hub .pet-hub-hero-note { font-size:.72rem; color:#57826a; text-align:center; }
+.vetcare-pet-hub .pet-hub-main-action,
+.vetcare-pet-hub .pet-hub-secondary-action,
+.vetcare-pet-hub .pet-hub-danger-action,
+.vetcare-pet-hub .pet-hub-card-open,
+.vetcare-pet-hub .pet-hub-back,
+.vetcare-pet-hub .pet-hub-danger-confirm {
+  display:inline-flex; align-items:center; justify-content:center; gap:.55rem; border-radius: .9rem;
+  padding: .76rem 1.15rem; font-size: .86rem; font-weight: 800; text-decoration: none;
+  transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.vetcare-pet-hub .pet-hub-main-action { color:#fff; background:#17683e; border:1px solid #17683e; box-shadow:0 5px 14px rgba(18,107,63,.15); }
+.vetcare-pet-hub .pet-hub-main-action:hover { background:#10542f; }
+.vetcare-pet-hub .pet-hub-secondary-action { color:#185d3b; background:#fff; border:1px solid #c6dfd0; }
+.vetcare-pet-hub .pet-hub-secondary-action:hover { background:#f3fbf5; border-color:#87bf9c; }
+.vetcare-pet-hub .pet-hub-danger-action { color:#a13737; background:#fff; border:1px solid #f2caca; }
+.vetcare-pet-hub .pet-hub-danger-action:hover { background:#fff3f3; }
+.vetcare-pet-hub .pet-hub-alert { margin:1rem 0 0; padding:.86rem 1rem; border-radius: .95rem; font-size:.87rem; font-weight: 600; }
+.vetcare-pet-hub .pet-hub-alert-error { background:#fff3f1; border:1px solid #f5cbc4; color:#9b3333; }
+.vetcare-pet-hub .pet-hub-alert-success { background:#eaf9f0; border:1px solid #b7e3ca; color:#11643a; }
+.vetcare-pet-hub .pet-hub-panel { margin-top:1.5rem; border:1px solid var(--pet-border); border-radius:1.5rem; background:#fff; box-shadow:0 12px 33px rgba(21,90,52,.06); }
+.vetcare-pet-hub .pet-hub-form-view { padding: clamp(1rem,3vw,2rem); }
+.vetcare-pet-hub .pet-hub-panel-head { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; padding-bottom:1.5rem; border-bottom:1px solid #e3efe5; }
+.vetcare-pet-hub .pet-hub-panel-head h2 { margin:.35rem 0; font-weight:800; font-size:1.7rem; color:var(--pet-forest); }
+.vetcare-pet-hub .pet-hub-panel-head p { color:var(--pet-muted); font-size:.86rem; }
+.vetcare-pet-hub .pet-hub-profile-form { padding-top:1.25rem; }
+.vetcare-pet-hub .pet-hub-fieldset-heading { display:flex; align-items:center; gap:.85rem; margin:.5rem 0 1.1rem; }
+.vetcare-pet-hub .pet-hub-fieldset-icon { width:2.75rem; height:2.75rem; flex-shrink:0; display:grid; place-items:center; border-radius:.9rem; background:#e5f7eb; color:#16794b; }
+.vetcare-pet-hub .pet-hub-fieldset-heading h3 { margin:0; font-size:1.1rem; font-weight:800; color:var(--pet-forest); }
+.vetcare-pet-hub .pet-hub-fieldset-heading p { margin-top:.15rem; font-size:.78rem; color:var(--pet-muted); }
+.vetcare-pet-hub .pet-hub-health-heading { margin-top:1.8rem; padding-top:1.4rem; border-top:1px solid #e1ede4; }
+.vetcare-pet-hub .pet-hub-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.05rem 1.2rem; }
+.vetcare-pet-hub .pet-hub-form-grid label { min-width:0; font-size:.82rem; font-weight:750; color:#31523e; }
+.vetcare-pet-hub .pet-hub-form-grid small { font-size:.72rem; color:#84948b; font-weight:500; }
+.vetcare-pet-hub .pet-hub-required { color:#bc4f4f; }
+.vetcare-pet-hub .pet-hub-form-grid :is(input,select,textarea),
+.vetcare-pet-hub .pet-hub-care-field :is(input:not([type=checkbox]),select,textarea),
+.vetcare-pet-hub .pet-hub-delete-dialog input { display:block; width:100%; margin-top:.45rem; padding:.78rem .9rem; border:1px solid #d2e3d6; border-radius:.8rem; background:#fbfefc; color:#264534; font-size:.88rem; box-shadow:none; outline:none; }
+.vetcare-pet-hub .pet-hub-form-grid :is(input,select,textarea):focus,
+.vetcare-pet-hub .pet-hub-care-field :is(input,select,textarea):focus { border-color:#21945b; box-shadow:0 0 0 3px rgba(33,148,91,.11); }
+.vetcare-pet-hub .pet-hub-form-grid textarea,
+.vetcare-pet-hub .pet-hub-care-field textarea { resize:vertical; min-height:76px; }
+.vetcare-pet-hub .pet-hub-upload { display:flex; align-items:center; gap:1rem; padding:1rem; background:#f5fbf6; border:1px dashed #a7d1b8; border-radius:1rem; margin-top:1.2rem; }
+.vetcare-pet-hub .pet-hub-photo-preview { width:86px; height:86px; border-radius:1.1rem; flex-shrink:0; display:grid; place-items:center; background:#e4f3e9; color:#247c50; overflow:hidden; }
+.vetcare-pet-hub .pet-hub-photo-preview img { width:100%; height:100%; object-fit:cover; }
+.vetcare-pet-hub .pet-hub-upload-copy { min-width:0; }
+.vetcare-pet-hub .pet-hub-upload-copy h3 { display:flex; gap:.5rem; align-items:center; font-size:.9rem; font-weight:800; }
+.vetcare-pet-hub .pet-hub-upload-copy h3 small { color:var(--pet-muted); font-weight:400; }
+.vetcare-pet-hub .pet-hub-upload-copy p { font-size:.76rem; color:var(--pet-muted); margin:.25rem 0 .65rem; }
+.vetcare-pet-hub .pet-hub-upload-copy input { max-width:100%; font-size:.77rem; }
+.vetcare-pet-hub .pet-hub-link-action { display:block; margin-top:.45rem; color:#125f3a; font-size:.78rem; text-decoration:underline; text-underline-offset:3px; }
+.vetcare-pet-hub .pet-hub-form-footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; border-top:1px solid #e1ede5; margin-top:1.5rem; padding-top:1.25rem; }
+.vetcare-pet-hub .pet-hub-form-footer p { display:flex; gap:.45rem; align-items:center; color:#64806b; font-size:.76rem; }
+.vetcare-pet-hub .pet-hub-back { margin:1.1rem 0 1rem; padding:.55rem .75rem; border:none; background:transparent; color:#155d3d; }
+.vetcare-pet-hub .pet-hub-back:hover { background:#eaf8ef; }
+.vetcare-pet-hub .pet-hub-profile-banner { display:flex; align-items:center; justify-content:space-between; gap:1.2rem; flex-wrap:wrap; padding:clamp(1rem,3vw,1.75rem); border:1px solid #cfe6d6; border-radius:1.4rem; background:linear-gradient(105deg,#fff 35%,#edf9ef 100%); box-shadow:0 8px 26px rgba(31,106,61,.065); }
+.vetcare-pet-hub .pet-hub-profile-identity { display:flex; align-items:center; gap:1.2rem; min-width:0; }
+.vetcare-pet-hub .pet-hub-profile-identity > div:first-child { width:100px; height:100px; border-radius:1.15rem; background:#e2f5e9; }
+.vetcare-pet-hub .pet-hub-profile-info h2 { margin:.1rem 0 .3rem; font-size:clamp(1.6rem,3.2vw,2.2rem); color:var(--pet-forest); font-weight:850; letter-spacing:-.035em; }
+.vetcare-pet-hub .pet-hub-profile-info > p { color:var(--pet-muted); font-size:.84rem; }
+.vetcare-pet-hub .pet-hub-profile-chips { display:flex; gap:.45rem; flex-wrap:wrap; margin-top:.8rem; }
+.vetcare-pet-hub .pet-hub-profile-chips span { display:inline-flex; align-items:center; gap:.4rem; font-size:.73rem; font-weight:700; padding:.42rem .63rem; color:#215e3e; background:#e3f4e8; border-radius:999px; }
+.vetcare-pet-hub .pet-hub-profile-actions { display:flex; gap:.5rem; flex-wrap:wrap; }
+.vetcare-pet-hub .pet-hub-tabs { display:flex; align-items:stretch; gap:.5rem; padding:.58rem; margin-top:1.2rem; overflow-x:auto; white-space:nowrap; border:1px solid #d3e7d8; border-radius:1.15rem; background:#f1faf3; scrollbar-width:thin; scrollbar-color:#b0d6bc transparent; }
+.vetcare-pet-hub .pet-hub-tab { display:inline-flex; align-items:center; justify-content:center; flex:1 0 auto; gap:.45rem; padding:.8rem .85rem; border-radius:.82rem; font-size:.78rem; font-weight:800; color:#446a52; background:transparent; border:1px solid transparent; }
+.vetcare-pet-hub .pet-hub-tab:hover { background:#fff; color:var(--pet-forest); }
+.vetcare-pet-hub .pet-hub-tab.is-active { background:#176a42; color:#fff; border-color:#176a42; box-shadow:0 5px 12px rgba(22,106,66,.14); }
+.vetcare-pet-hub .pet-hub-content { margin-top:1.2rem; border:1px solid var(--pet-border); border-radius:1.4rem; background:#fff; padding:clamp(1rem,3vw,1.6rem); box-shadow:0 8px 26px rgba(31,106,61,.045); min-height:280px; }
+.vetcare-pet-hub .pet-hub-section-top { display:flex; align-items:center; gap:.8rem; padding-bottom:1.25rem; margin-bottom:1.3rem; border-bottom:1px solid #e5f0e8; }
+.vetcare-pet-hub .pet-hub-section-icon { flex-shrink:0; display:grid; place-items:center; height:3rem; width:3rem; border-radius:.85rem; background:#e6f6eb; color:#197648; }
+.vetcare-pet-hub .pet-hub-section-top h2 { margin:.12rem 0; font-size:clamp(1.2rem,2.2vw,1.55rem); font-weight:800; color:var(--pet-forest); }
+.vetcare-pet-hub .pet-hub-section-top p:last-child { font-size:.83rem; color:var(--pet-muted); }
+.vetcare-pet-hub .pet-hub-overview { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(240px,.85fr); gap:1.1rem; }
+.vetcare-pet-hub .pet-hub-mini-heading { display:flex; align-items:center; gap:.45rem; color:#1e6d46; }
+.vetcare-pet-hub .pet-hub-mini-heading h3,
+.vetcare-pet-hub .pet-hub-mini-heading h4 { font-size:.95rem; font-weight:800; color:var(--pet-forest); }
+.vetcare-pet-hub .pet-hub-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; margin-top:1rem; }
+.vetcare-pet-hub .pet-hub-fact-card { display:flex; align-items:flex-start; gap:.7rem; border:1px solid #e0ebe3; border-radius:.9rem; padding:1.05rem; background:#fbfefb; min-width:0; }
+.vetcare-pet-hub .pet-hub-fact-icon { width:2.2rem; height:2.2rem; border-radius:.7rem; display:grid; place-items:center; flex-shrink:0; background:#e9f8ed; color:#1f8150; }
+.vetcare-pet-hub .pet-hub-fact-card h4 { font-size:.83rem; font-weight:800; color:#28503a; }
+.vetcare-pet-hub .pet-hub-fact-card p { color:#6d8071; font-size:.78rem; line-height:1.65; margin-top:.3rem; overflow-wrap:anywhere; white-space:pre-wrap; }
+.vetcare-pet-hub .pet-hub-next-actions { padding:1.2rem; border:1px solid #b9dfc7; border-radius:1rem; background:linear-gradient(145deg,#e7f8eb,#f3fbf4); }
+.vetcare-pet-hub .pet-hub-next-icon { width:3rem; height:3rem; display:grid; place-items:center; border-radius:1rem; background:#d1efdb; color:#147345; }
+.vetcare-pet-hub .pet-hub-next-actions h3 { margin:.9rem 0 .5rem; font-size:1.05rem; font-weight:800; color:var(--pet-forest); }
+.vetcare-pet-hub .pet-hub-next-actions p { margin-bottom:1.3rem; line-height:1.6; font-size:.82rem; color:#52725a; }
+.vetcare-pet-hub .pet-hub-next-actions :is(button) { width:100%; margin-top:.6rem; }
+.vetcare-pet-hub .pet-hub-directory { margin-top:1.6rem; }
+.vetcare-pet-hub .pet-hub-directory-heading { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+.vetcare-pet-hub .pet-hub-directory-heading h2 { color:var(--pet-forest); font-size:1.42rem; font-weight:800; margin:.3rem 0; }
+.vetcare-pet-hub .pet-hub-directory-heading p:not(.pet-hub-kicker) { color:var(--pet-muted); font-size:.84rem; }
+.vetcare-pet-hub .pet-hub-total { font-size:.73rem; font-weight:800; color:#1e7a4c; padding:.5rem .85rem; border:1px solid #cbe6d3; border-radius:999px; background:#f6fdf8; white-space:nowrap; }
+.vetcare-pet-hub .pet-hub-overview-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; margin:1.1rem 0; }
+.vetcare-pet-hub .pet-hub-stat { display:flex; gap:.8rem; align-items:center; padding:1rem 1.2rem; background:#fff; border:1px solid var(--pet-border); border-radius:1rem; box-shadow:0 6px 18px rgba(21,90,52,.04); }
+.vetcare-pet-hub .pet-hub-stat-icon { width:2.55rem; height:2.55rem; display:grid; place-items:center; flex-shrink:0; border-radius:.85rem; color:#197b4a; background:#e7f7ec; }
+.vetcare-pet-hub .pet-hub-stat strong { display:block; font-size:1.35rem; font-weight:850; line-height:1.1; color:var(--pet-forest); }
+.vetcare-pet-hub .pet-hub-stat span { display:block; margin-top:.3rem; font-size:.73rem; color:#6a8171; }
+.vetcare-pet-hub .pet-hub-directory-toolbar { display:flex; align-items:center; gap:.75rem; margin:1.2rem 0; }
+.vetcare-pet-hub .pet-hub-search { flex:1; display:flex; align-items:center; gap:.7rem; color:#568467; background:#fff; border:1px solid #cfe5d6; border-radius:.87rem; padding:0 .95rem; min-width:0; }
+.vetcare-pet-hub .pet-hub-search input { width:100%; min-width:0; background:transparent; padding:.83rem 0; font-size:.86rem; outline:0; }
+.vetcare-pet-hub .pet-hub-select select { padding:.81rem 1rem; border:1px solid #cfe5d6; border-radius:.87rem; background:#fff; color:#346347; font-size:.85rem; }
+.vetcare-pet-hub .pet-hub-pet-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.vetcare-pet-hub .pet-hub-pet-card { min-width:0; display:flex; flex-direction:column; background:#fff; border:1px solid #d4e7d9; border-radius:1.25rem; padding:1.15rem; box-shadow:0 6px 19px rgba(26,97,58,.055); transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease; }
+.vetcare-pet-hub .pet-hub-pet-card:hover { border-color:#8bcb9d; box-shadow:0 12px 26px rgba(26,97,58,.1); }
+.vetcare-pet-hub .pet-hub-pet-identity { display:flex; align-items:center; gap:.85rem; min-width:0; }
+.vetcare-pet-hub .pet-hub-pet-identity > div:first-child { width:70px; height:70px; border-radius:.9rem; background:#e9f7ec; }
+.vetcare-pet-hub .pet-hub-pet-identity > div:last-child { min-width:0; }
+.vetcare-pet-hub .pet-hub-pet-type { font-size:.65rem; text-transform:uppercase; letter-spacing:.07em; font-weight:800; color:#2e985d; }
+.vetcare-pet-hub .pet-hub-pet-identity h3 { margin:.1rem 0; font-size:1.16rem; color:var(--pet-forest); font-weight:800; overflow-wrap:anywhere; }
+.vetcare-pet-hub .pet-hub-pet-identity p { font-size:.78rem; color:var(--pet-muted); }
+.vetcare-pet-hub .pet-hub-pet-meta { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0 .7rem; }
+.vetcare-pet-hub .pet-hub-pet-meta span { display:flex; align-items:center; gap:.3rem; font-size:.72rem; color:#477554; }
+.vetcare-pet-hub .pet-hub-pet-note { flex:1; padding:.9rem; border-radius:.85rem; background:#f3faf4; border:1px solid #e6f0e8; }
+.vetcare-pet-hub .pet-hub-pet-note h4 { font-weight:800; color:#2b6945; font-size:.79rem; }
+.vetcare-pet-hub .pet-hub-pet-note p { margin-top:.3rem; color:#698072; font-size:.76rem; line-height:1.6; overflow-wrap:anywhere; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
+.vetcare-pet-hub .pet-hub-card-open { margin-top:1rem; width:100%; justify-content:space-between; color:#155f3e; background:#fff; border:1px solid #bfdec9; }
+.vetcare-pet-hub .pet-hub-card-open:hover { color:#fff; background:#176a42; }
+.vetcare-pet-hub .pet-hub-state { display:grid; justify-items:center; gap:.8rem; padding:2.5rem 1.2rem; background:#fff; border:1px dashed #b9dcca; border-radius:1.2rem; text-align:center; color:#5d7965; }
+.vetcare-pet-hub .pet-hub-state h3 { color:var(--pet-forest); font-weight:800; font-size:1.1rem; }
+.vetcare-pet-hub .pet-hub-state p { font-size:.85rem; }
+.vetcare-pet-hub .pet-hub-state-icon { width:4rem; height:4rem; border-radius:1rem; display:grid; place-items:center; background:#e5f7eb; color:#208453; }
+.vetcare-pet-hub .pet-hub-care-heading { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+.vetcare-pet-hub .pet-hub-care-heading h3 { margin:.3rem 0; font-size:1.14rem; font-weight:800; color:var(--pet-forest); }
+.vetcare-pet-hub .pet-hub-care-heading p:not(.pet-hub-kicker) { max-width:720px; color:var(--pet-muted); line-height:1.6; font-size:.81rem; }
+.vetcare-pet-hub .pet-hub-care-counter { flex-shrink:0; padding:.6rem .85rem; border:1px solid #d8eadd; border-radius:.85rem; background:#f2faf4; text-align:center; }
+.vetcare-pet-hub .pet-hub-care-counter strong { display:block; line-height:1; font-size:1.2rem; color:#155d38; }
+.vetcare-pet-hub .pet-hub-care-counter span { display:block; font-size:.68rem; color:#649371; margin-top:.25rem; }
+.vetcare-pet-hub .pet-hub-find-clinic { margin-top:.75rem; }
+.vetcare-pet-hub .pet-hub-care-columns { display:grid; grid-template-columns:minmax(260px,.85fr) minmax(0,1.35fr); gap:1.1rem; margin-top:1.1rem; align-items:start; }
+.vetcare-pet-hub .pet-hub-care-form-panel,
+.vetcare-pet-hub .pet-hub-care-record-panel { min-width:0; padding:1.25rem; border-radius:1.1rem; border:1px solid #daeade; background:#fff; box-shadow:0 6px 22px rgba(14,84,43,.04); }
+.vetcare-pet-hub .pet-hub-care-form-panel { background:linear-gradient(165deg,#fcfffc,#f7fcf8); }
+.vetcare-pet-hub .pet-hub-card-heading { display:flex; align-items:center; gap:.7rem; margin-bottom:1rem; }
+.vetcare-pet-hub .pet-hub-card-icon { flex-shrink:0; display:grid; place-items:center; height:2.5rem; width:2.5rem; border-radius:.75rem; background:#e5f6e9; color:#18804d; }
+.vetcare-pet-hub .pet-hub-card-heading h4 { font-size:.94rem; font-weight:800; color:var(--pet-forest); }
+.vetcare-pet-hub .pet-hub-card-heading p { margin-top:.15rem; color:var(--pet-muted); font-size:.73rem; }
+.vetcare-pet-hub .pet-hub-care-form { display:grid; gap:.95rem; }
+.vetcare-pet-hub .pet-hub-care-field { display:block; min-width:0; font-size:.78rem; font-weight:750; color:#355940; }
+.vetcare-pet-hub .pet-hub-care-field > span { display:block; }
+.vetcare-pet-hub .pet-hub-care-field small { display:block; font-size:.69rem; font-weight:400; color:#819588; margin-top:.35rem; line-height:1.5; }
+.vetcare-pet-hub .pet-hub-care-field.is-checkbox { display:flex; align-items:center; justify-content:space-between; border-radius:.75rem; border:1px solid #deebdf; padding:.65rem .75rem; background:#fff; }
+.vetcare-pet-hub .pet-hub-care-field.is-checkbox input { accent-color:#166a42; }
+.vetcare-pet-hub .pet-hub-care-submit { width:100%; margin-top:.2rem; }
+.vetcare-pet-hub .pet-hub-care-warning { color:#916022; font-size:.8rem; }
+.vetcare-pet-hub .pet-hub-care-filter { margin:1rem 0; }
+.vetcare-pet-hub .pet-hub-weight-module { padding:1rem; border:1px solid #dbeadc; border-radius:.9rem; background:#f7fcf8; }
+.vetcare-pet-hub .pet-hub-weight-module > p { color:var(--pet-muted); font-size:.78rem; margin-top:.45rem; }
+.vetcare-pet-hub .pet-hub-weight-module svg { max-height:230px; }
+.vetcare-pet-hub .pet-hub-record-group { padding-top:.8rem; }
+.vetcare-pet-hub .pet-hub-record-group-title { display:flex; align-items:center; justify-content:space-between; gap:.6rem; margin: .3rem 0 .75rem; }
+.vetcare-pet-hub .pet-hub-record-group-title h4 { font-size:.87rem; font-weight:800; color:#355740; }
+.vetcare-pet-hub .pet-hub-record-group-title span { display:grid; place-items:center; background:#eaf6ec; min-width:1.7rem; height:1.7rem; padding:0 .45rem; font-size:.7rem; border-radius:999px; color:#17643d; font-weight:800; }
+.vetcare-pet-hub .pet-hub-care-empty { display:grid; justify-items:center; gap:.35rem; padding:2rem .8rem; border:1px dashed #c5dfcd; border-radius:.95rem; color:#6e9079; background:#fbfefb; text-align:center; font-size:.79rem; }
+.vetcare-pet-hub .pet-hub-care-empty small { color:#8ba091; font-size:.7rem; }
+.vetcare-pet-hub .pet-hub-record-list { display:grid; gap:.8rem; }
+.vetcare-pet-hub .pet-hub-record-card { padding:1.05rem; background:#fcfefc; border:1px solid #e1eae2; border-radius:.95rem; }
+.vetcare-pet-hub .pet-hub-record-head { display:flex; align-items:flex-start; justify-content:space-between; gap:.7rem; }
+.vetcare-pet-hub .pet-hub-record-eyebrow { display:block; font-size:.64rem; font-weight:800; letter-spacing:.08em; color:#328b58; text-transform:uppercase; margin-bottom:.32rem; }
+.vetcare-pet-hub .pet-hub-record-head h5 { color:var(--pet-forest); font-size:.95rem; font-weight:800; overflow-wrap:anywhere; }
+.vetcare-pet-hub .pet-hub-record-status { display:inline-block; padding:.32rem .58rem; flex-shrink:0; background:#e7f5e9; color:#1f6945; border-radius:999px; font-size:.69rem; font-weight:800; }
+.vetcare-pet-hub .pet-hub-record-date { display:flex; align-items:center; gap:.3rem; font-size:.7rem; color:#668271; }
+.vetcare-pet-hub .pet-hub-record-detail { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; margin-top:.58rem; color:#65796b; line-height:1.5; font-size:.76rem; overflow-wrap:anywhere; }
+.vetcare-pet-hub .pet-hub-record-notes { margin-top:.7rem; padding:.7rem; background:#f2faf4; border-radius:.65rem; color:#54725e; white-space:pre-wrap; overflow-wrap:anywhere; font-size:.77rem; line-height:1.55; }
+.vetcare-pet-hub .pet-hub-record-actions { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.85rem; border-top:1px solid #e7efe8; padding-top:.75rem; }
+.vetcare-pet-hub .pet-hub-record-action { display:inline-flex; justify-content:center; align-items:center; gap:.35rem; border:1px solid #cce3d2; border-radius:.7rem; background:#fff; color:#276344; padding:.46rem .72rem; font-size:.73rem; font-weight:800; text-decoration:none; }
+.vetcare-pet-hub .pet-hub-record-action:hover { border-color:#8cbf9c; background:#edf9f0; }
+.vetcare-pet-hub .pet-hub-record-action.is-danger { color:#a64040; border-color:#efcece; }
+.vetcare-pet-hub .pet-hub-record-action.is-danger:hover { background:#fff3f3; }
+.vetcare-pet-hub .pet-hub-note-banner { display:flex; align-items:flex-start; gap:.8rem; padding: .95rem 1.1rem; border:1px solid #cde6d4; border-radius:.9rem; background:#eff9f1; color:#3f6b4d; font-size:.79rem; line-height:1.6; }
+.vetcare-pet-hub .pet-hub-note-banner svg { flex-shrink:0; color:#218453; }
+.vetcare-pet-hub .pet-hub-journal .pet-hub-care-columns { margin-top:1rem; }
+.vetcare-pet-hub .pet-hub-journal-form > .pet-hub-main-action { margin-top:1rem; }
+.vetcare-pet-hub .pet-hub-history-toolbar { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; align-items:center; margin:1.1rem 0; }
+.vetcare-pet-hub .pet-hub-history-toolbar > div:first-child { display:grid; gap:.2rem; }
+.vetcare-pet-hub .pet-hub-history-count { color:var(--pet-forest); font-size:.95rem; font-weight:800; }
+.vetcare-pet-hub .pet-hub-history-caption { font-size:.74rem; color:#819084; }
+.vetcare-pet-hub .pet-hub-history-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+.vetcare-pet-hub .pet-hub-history-filters { display:flex; flex-wrap:wrap; gap:.4rem; padding:.45rem; border:1px solid #e3ede4; border-radius:.85rem; background:#f7fcf8; }
+.vetcare-pet-hub .pet-hub-history-filters button { font-size:.76rem; padding:.56rem .82rem; border-radius:.6rem; }
+.vetcare-pet-hub .pet-hub-history-list { display:grid; gap:.85rem; margin-top:1rem; }
+.vetcare-pet-hub .pet-hub-history-card { padding:1.2rem; border:1px solid #deebe0; border-radius:1rem; background:#fcfffd; box-shadow:0 3px 15px rgba(28,100,55,.04); }
+.vetcare-pet-hub .pet-hub-history-expanded { color:#466c54; line-height:1.6; }
+.vetcare-pet-hub .pet-hub-delete-dialog { border:1px solid #f2cccc; }
+.vetcare-pet-hub .pet-hub-danger-confirm { color:white; background:#b63737; border:1px solid #b63737; }
+.vetcare-pet-hub .pet-hub-danger-confirm:hover { background:#a52424; }
+@media (max-width: 1050px) {
+ .vetcare-pet-hub .pet-hub-pet-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .vetcare-pet-hub .pet-hub-overview { grid-template-columns:1fr; }
+ .vetcare-pet-hub .pet-hub-tabs .pet-hub-tab { flex:0 0 auto; }
+}
+@media (max-width: 760px) {
+ .vetcare-pet-hub .pet-hub-hero { align-items:flex-start; flex-direction:column; }
+ .vetcare-pet-hub .pet-hub-hero-actions { align-items:flex-start; min-width:0; }
+ .vetcare-pet-hub .pet-hub-care-columns { grid-template-columns:1fr; }
+ .vetcare-pet-hub .pet-hub-overview-stats { grid-template-columns:repeat(3,minmax(0,1fr)); }
+ .vetcare-pet-hub .pet-hub-stat { gap:.45rem; padding:.75rem; }
+ .vetcare-pet-hub .pet-hub-stat-icon { width:2rem; height:2rem; }
+ .vetcare-pet-hub .pet-hub-profile-identity > div:first-child { width:83px; height:83px; }
+}
+@media (max-width: 540px) {
+ .vetcare-pet-hub .pet-hub-hero { border-radius:1.25rem; }
+ .vetcare-pet-hub .pet-hub-hero h1 { font-size:1.85rem; }
+ .vetcare-pet-hub .pet-hub-form-grid,
+ .vetcare-pet-hub .pet-hub-facts,
+ .vetcare-pet-hub .pet-hub-pet-grid { grid-template-columns:1fr; }
+ .vetcare-pet-hub .pet-hub-overview-stats { gap:.4rem; }
+ .vetcare-pet-hub .pet-hub-stat { flex-direction:column; align-items:flex-start; }
+ .vetcare-pet-hub .pet-hub-stat strong { font-size:1.1rem; }
+ .vetcare-pet-hub .pet-hub-profile-banner { padding:1.05rem; }
+ .vetcare-pet-hub .pet-hub-profile-identity { align-items:flex-start; gap:.75rem; }
+ .vetcare-pet-hub .pet-hub-profile-actions { width:100%; }
+ .vetcare-pet-hub .pet-hub-profile-actions button { flex:1; }
+ .vetcare-pet-hub .pet-hub-panel-head { flex-wrap:wrap; }
+ .vetcare-pet-hub .pet-hub-upload { align-items:flex-start; }
+ .vetcare-pet-hub .pet-hub-photo-preview { width:64px; height:64px; }
+ .vetcare-pet-hub .pet-hub-form-footer p { width:100%; }
+ .vetcare-pet-hub .pet-hub-form-footer button { width:100%; }
+ .vetcare-pet-hub .pet-hub-directory-toolbar { flex-wrap:wrap; }
+ .vetcare-pet-hub .pet-hub-search { flex:1 0 100%; }
+ .vetcare-pet-hub .pet-hub-select { flex:1; }
+ .vetcare-pet-hub .pet-hub-select select { width:100%; }
+ .vetcare-pet-hub .pet-hub-care-counter { display:none; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .vetcare-pet-hub :is(button, a, article) { transition:none !important; transform:none !important; }
+}

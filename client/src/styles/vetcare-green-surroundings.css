@@ -1,0 +1,94 @@
+/* VetCare Meadow — Greener Surroundings v2
+   Replace ONLY the previous vetcare-green-surroundings.css file.
+   Keep this stylesheet's import LAST among CSS imports in client/src/main.jsx.
+   No JavaScript, images, external services or backend changes. */
+
+:root {
+  --vetcare-forest: #075d38;
+  --vetcare-leaf: #087b42;
+  --vetcare-soft-border: #b9dfc5;
+  --vetcare-card-shadow: rgba(20, 100, 53, .10);
+}
+
+html { background: #d6eedf; }
+
+body {
+  min-height: 100vh;
+  background-color: #ddf3e5;
+  background-image:
+    radial-gradient(ellipse 40rem 32rem at 0% 29%, rgba(47, 171, 104, .22), transparent 72%),
+    radial-gradient(ellipse 42rem 34rem at 100% 70%, rgba(30, 149, 85, .20), transparent 74%),
+    linear-gradient(180deg, #e8f9ee 0%, #d7f0e0 52%, #e8f8ed 100%);
+  background-attachment: fixed;
+}
+
+#root { min-height: 100vh; }
+
+/* Reveal the green surrounding background behind your React app. */
+#root > div.min-h-screen.bg-green-50,
+#root > div.min-h-screen[class*="bg-green-"] {
+  background: transparent !important;
+}
+
+/* Slightly greener navigation, still clean and readable. */
+#root > div > header {
+  background: linear-gradient(90deg, #f5fdf7, #ecf9ef) !important;
+  border-bottom: 2px solid #b6dfc3 !important;
+  box-shadow: 0 3px 13px rgba(22, 105, 57, .07);
+}
+
+/* Visible mint-green card outlines and soft depth; leave text and layouts alone. */
+#root :is(div, section, article, button).bg-white.rounded-2xl,
+#root :is(div, section, article, button).bg-white.rounded-3xl {
+  border: 1px solid var(--vetcare-soft-border);
+  box-shadow: 0 6px 18px var(--vetcare-card-shadow);
+}
+
+/* Dashboard stat and shortcut cards get a gentle green accent. */
+#root main > div.grid > .rounded-2xl.bg-white {
+  border-left: 4px solid #55b981;
+}
+#root main > div.grid > button.rounded-2xl.bg-white:hover {
+  background: #f3fcf6;
+  border-color: #7bc99b;
+}
+
+/* Quiet accent for section headings rather than large decorative graphics. */
+#root main > h2.text-green-900 {
+  border-left: 4px solid #2c9a60;
+  padding-left: .65rem;
+}
+
+/* Smooth, restrained hover states and clear keyboard access. */
+#root :is(button, a, input, select, textarea) {
+  transition: background-color 170ms ease, border-color 170ms ease,
+    box-shadow 170ms ease, transform 170ms ease;
+}
+
+#root button:not(:disabled):hover { filter: brightness(.98); }
+#root button[class*="bg-green-"]:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(8, 123, 66, .19);
+}
+#root button:not(:disabled):active { transform: translateY(0); }
+
+#root :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--vetcare-leaf);
+  outline-offset: 3px;
+}
+
+/* On narrow screens, preserve contrast and avoid heavy effects. */
+@media (max-width: 640px) {
+  body {
+    background-attachment: scroll;
+    background-image:
+      radial-gradient(ellipse 20rem 24rem at -25% 23%, rgba(47, 171, 104, .14), transparent 78%),
+      linear-gradient(180deg, #e9f9ee, #dcf1e4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root :is(button, a, input, select, textarea) { transition: none; }
+  #root button:not(:disabled):hover,
+  #root button:not(:disabled):active { transform: none; }
+}

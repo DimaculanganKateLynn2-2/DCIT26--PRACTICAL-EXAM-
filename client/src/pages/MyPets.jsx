@@ -1,8 +1,7 @@
 import PetSpeciesIcon from '../components/PetSpeciesIcon';
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
-  getPets,
   createPet,
   updatePet,
   deletePet,
@@ -16,45 +15,12 @@ const emptyForm = {
   sex: "Unknown",
 };
 
-function MyPets() {
-  const [pets, setPets] = useState([]);
+function MyPets({ pets, setPets, loading, loadError, onViewHistory }) {
   const [form, setForm] = useState({ ...emptyForm });
   const [editingId, setEditingId] = useState(null);
-  const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
   const [error, setError] = useState("");
-
-  // Retrieve pets from MongoDB when the page opens
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function loadPets() {
-      try {
-        const records = await getPets(controller.signal);
-
-        if (!Array.isArray(records)) {
-          throw new Error("Invalid server response.");
-        }
-
-        setPets(records);
-      } catch (err) {
-        if (err.name !== "AbortError") {
-          setError(
-            "Unable to load pets. Check your backend connection."
-          );
-        }
-      } finally {
-        if (!controller.signal.aborted) {
-          setLoading(false);
-        }
-      }
-    }
-
-    loadPets();
-
-    return () => controller.abort();
-  }, []);
 
   function updateField(field, value) {
     setForm((previous) => ({
@@ -174,31 +140,14 @@ function MyPets() {
   }
 
   return (
-    <main className="min-h-screen bg-green-50 px-5 py-10">
-      <div className="mx-auto max-w-6xl">
-
-        {/* PAGE HEADER */}
-        <div className="mb-8">
-          <span className="font-semibold text-green-700">
-            🐾 PET PROFILE MANAGEMENT
-          </span>
-
-          <h1 className="mt-3 text-4xl font-bold text-green-900">
-            My Pets
-          </h1>
-
-          <p className="mt-3 text-gray-600">
-            Register and manage your dogs and cats.
-          </p>
-        </div>
-
+    <>
         {/* ERROR MESSAGE */}
-        {error && (
+        {(error || loadError) && (
           <div
             role="alert"
             className="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-red-700"
           >
-            {error}
+            {error || loadError}
           </div>
         )}
 
@@ -341,7 +290,7 @@ function MyPets() {
 
               <button
                 type="submit"
-                disabled={saving}
+                disabled={loading || saving || deletingId !== null}
                 className="w-full rounded-xl bg-green-700 px-5 py-4 font-bold text-white hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {saving
@@ -434,7 +383,15 @@ function MyPets() {
                       </p>
                     </div>
 
-                    <div className="mt-5 flex gap-3">
+                    <div className="mt-5 flex flex-wrap gap-3">
+                      <button
+                        type="button"
+                        onClick={() => onViewHistory(pet._id)}
+                        aria-label={`View health history for ${pet.name}`}
+                        className="w-full rounded-xl border border-green-300 px-4 py-3 font-semibold text-green-900 hover:bg-green-50"
+                      >
+                        View Health History
+                      </button>
                       <button
                         type="button"
                         onClick={() => handleEdit(pet)}
@@ -462,13 +419,7 @@ function MyPets() {
           </section>
         </div>
 
-        <p className="mt-8 text-center text-sm text-gray-500">
-          Development version. Pet profiles are stored
-          in MongoDB. Account authentication and
-          access controls are still being developed.
-        </p>
-      </div>
-    </main>
+    </>
   );
 }
 

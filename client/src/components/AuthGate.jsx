@@ -61,7 +61,7 @@ export default function AuthGate({ children }) {
               {busy ? 'Please wait…' : mode === 'register' ? 'Create account' : 'Login'}
             </button>
           </form>
-          <p className="mt-5 text-center text-xs text-gray-500">Student prototype. Use sample observations until the system is fully reviewed.</p>
+          <p className="mt-5 text-center text-xs text-gray-500">Please protect your account and review all health-related advice with a veterinary professional.</p>
         </section>
       </main>
     );

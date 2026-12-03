@@ -36,10 +36,23 @@ function validateObservation(body = {}) {
 
 router.get('/', async (req, res, next) => {
   try {
-    const records = await HealthRecord.find({ owner: req.user._id })
+    const query = { owner: req.user._id };
+    if (req.query.pet) {
+      if (!mongoose.isValidObjectId(req.query.pet)) return res.status(400).json({ message: 'Invalid pet ID.' });
+      if (!(await Pet.exists({ _id: req.query.pet, owner: req.user._id }))) return res.status(404).json({ message: 'Pet not found.' });
+      query.pet = req.query.pet;
+      if (req.query.filter === 'ai') query.aiReport = { $ne: null };
+      else if (req.query.filter === 'observations') query.aiReport = null;
+      else if (req.query.filter && req.query.filter !== 'all') return res.status(400).json({ message: 'Invalid history filter.' });
+    }
+    const rawOffset = Number(req.query.offset ?? 0);
+    if (req.query.pet && (!Number.isSafeInteger(rawOffset) || rawOffset < 0)) return res.status(400).json({ message: 'Invalid page offset.' });
+    const records = await HealthRecord.find(query)
       .populate('pet', 'name species breed age sex')
-      .sort({ createdAt: -1 }).limit(100);
-    res.json(records);
+      .sort({ createdAt: -1, _id: -1 })
+      .skip(req.query.pet ? rawOffset : 0)
+      .limit(req.query.pet ? 50 : 100);
+    return res.json(records);
   } catch (error) { next(error); }
 });
 

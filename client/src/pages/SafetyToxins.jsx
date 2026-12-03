@@ -1,454 +1,68 @@
-import HazardIcon from '../components/HazardIcon';
+import { useMemo, useState } from 'react';
+import { AlertTriangle, ArrowUpRight, BookOpen, CheckCircle2, ChevronDown, ClipboardList, Search, ShieldAlert, ShieldCheck, Stethoscope } from 'lucide-react';
+import { safetyHazards, safetyReferences } from '../data/toxinEducation';
 
-import { useState } from "react";
+const speciesOptions = ['All', 'Dog', 'Cat'];
+const categories = ['All', 'Foods & Drinks', 'Plants', 'Medicines', 'Household'];
 
-const toxins = [
-  {
-    id: 1,
-    name: "Chocolate",
-    icon: "🍫",
-    category: "Food & Drinks",
-    pets: ["Dog", "Cat"],
-    description: "Chocolate contains theobromine and caffeine.",
-    effects:
-      "Exposure can cause vomiting, restlessness, abnormal heart rhythm, tremors, or seizures.",
-    prevention:
-      "Keep chocolate, cocoa powder, and chocolate-containing desserts away from pets.",
-  },
-  {
-    id: 2,
-    name: "Grapes & Raisins",
-    icon: "🍇",
-    category: "Food & Drinks",
-    pets: ["Dog"],
-    description:
-      "Grapes and raisins can cause serious kidney injury in dogs.",
-    effects:
-      "Kidney damage can develop even when early symptoms are not obvious. The risk cannot be determined by appearance alone.",
-    prevention:
-      "Keep grapes, raisins, and foods containing them out of reach.",
-  },
-  {
-    id: 3,
-    name: "Xylitol",
-    icon: "🍬",
-    category: "Food & Drinks",
-    pets: ["Dog"],
-    description:
-      "Xylitol is a sweetener found in certain sugar-free products.",
-    effects:
-      "Dogs can develop dangerously low blood sugar and potentially severe liver injury.",
-    prevention:
-      "Check ingredients in gum, candies, baked goods, and other sugar-free products.",
-  },
-  {
-    id: 4,
-    name: "Onions & Garlic",
-    icon: "🧅",
-    category: "Food & Drinks",
-    pets: ["Dog", "Cat"],
-    description:
-      "Onions, garlic, and related plants can harm dogs and cats.",
-    effects:
-      "They can damage red blood cells and cause anemia. Symptoms may be delayed.",
-    prevention:
-      "Avoid feeding pets dishes containing onion, garlic, or their powders.",
-  },
-  {
-    id: 5,
-    name: "Coffee & Caffeine",
-    icon: "☕",
-    category: "Food & Drinks",
-    pets: ["Dog", "Cat"],
-    description:
-      "Caffeine-containing drinks and products can be harmful to pets.",
-    effects:
-      "Possible effects include restlessness, rapid heartbeat, tremors, and seizures.",
-    prevention:
-      "Keep coffee, energy drinks, caffeine tablets, and coffee grounds secured.",
-  },
-  {
-    id: 6,
-    name: "Alcohol",
-    icon: "🍷",
-    category: "Food & Drinks",
-    pets: ["Dog", "Cat"],
-    description:
-      "Alcoholic drinks and alcohol-containing foods can poison pets.",
-    effects:
-      "Exposure can lead to poor coordination, vomiting, difficulty breathing, and other serious complications.",
-    prevention:
-      "Never offer alcohol to pets and keep alcoholic products out of reach.",
-  },
-  {
-    id: 7,
-    name: "True Lilies & Daylilies",
-    icon: "🌸",
-    category: "Plants",
-    pets: ["Cat"],
-    description:
-      "True lilies (Lilium) and daylilies (Hemerocallis) are extremely dangerous to cats.",
-    effects:
-      "Even small exposures, including pollen or vase water, can cause life-threatening kidney injury.",
-    prevention:
-      "Do not keep true lilies or daylilies in homes with cats.",
-  },
-  {
-    id: 8,
-    name: "Human Pain Medicines",
-    icon: "💊",
-    category: "Medicines",
-    pets: ["Dog", "Cat"],
-    description:
-      "Human pain relievers such as ibuprofen and paracetamol may be dangerous to pets.",
-    effects:
-      "Depending on the drug and species, poisoning may damage the stomach, kidneys, liver, or blood cells.",
-    prevention:
-      "Never give human pain medication to a pet unless specifically directed by a veterinarian.",
-  },
-];
+export default function SafetyToxins() {
+  const [query, setQuery] = useState('');
+  const [species, setSpecies] = useState('All');
+  const [category, setCategory] = useState('All');
+  const [expanded, setExpanded] = useState(null);
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return safetyHazards.filter(h =>
+      (species === 'All' || h.pets.includes(species)) &&
+      (category === 'All' || h.category === category) &&
+      (!q || [h.name, h.summary, h.signs, h.prevention].some(s => s.toLowerCase().includes(q)))
+    );
+  }, [query, species, category]);
 
-const categories = [
-  "All",
-  "Food & Drinks",
-  "Plants",
-  "Medicines",
-];
+  return <main className="min-h-screen bg-[#e7f5eb] px-4 py-10 text-slate-800 sm:px-6">
+    <div className="mx-auto max-w-6xl">
+      <header className="overflow-hidden rounded-3xl bg-[#125c3a] px-6 py-9 text-white sm:px-10">
+        <p className="flex items-center gap-2 text-sm font-bold tracking-wide text-green-100"><ShieldCheck size={18}/> PET SAFETY LIBRARY</p>
+        <h1 className="mt-3 text-3xl font-extrabold sm:text-4xl">Safety & Toxins</h1>
+        <p className="mt-3 max-w-3xl text-green-50">Understand common hazards around the home, learn what signs to watch for, and take safer next steps when an exposure is suspected.</p>
+        <p className="mt-4 text-sm text-green-100">Information is educational and does not replace veterinary assessment or poison-control advice.</p>
+      </header>
 
-function SafetyToxins() {
-  const [search, setSearch] = useState("");
-  const [petFilter, setPetFilter] = useState("All");
-  const [category, setCategory] = useState("All");
-  const [expandedId, setExpandedId] = useState(null);
+      <section aria-labelledby="safety-emergency" className="mt-6 rounded-2xl border border-rose-300 bg-rose-50 p-6">
+        <div className="flex items-start gap-3"><ShieldAlert size={27} className="mt-1 shrink-0 text-rose-800"/><div>
+          <h2 id="safety-emergency" className="text-xl font-bold text-rose-900">Think your pet swallowed something harmful?</h2>
+          <p className="mt-2 leading-relaxed text-rose-950">Call a veterinarian or an emergency animal clinic promptly, even if your pet seems normal. Do not induce vomiting, give medicine, or try home remedies unless a veterinary professional directs you.</p>
+          <p className="mt-2 text-sm text-rose-900">If safe, keep the product packaging and note the substance, approximate time, amount, and your pet's weight to share with the clinic.</p>
+        </div></div>
+      </section>
 
-  const filteredToxins = toxins.filter((toxin) => {
-    const query = search.trim().toLowerCase();
+      <section className="mt-7 grid gap-4 sm:grid-cols-3" aria-label="Safety reminders">
+        {[
+          [CheckCircle2, 'Prevent exposure', 'Store foods, medicines, plants, and chemicals where pets cannot reach them.'],
+          [ClipboardList, 'Know what was involved', 'Keep labels and ingredient lists so a veterinary professional can identify the substance.'],
+          [Stethoscope, 'Act early', 'Certain toxins cause delayed symptoms. Do not wait for a visible reaction before seeking help.'],
+        ].map(([Icon,heading,copy]) => <article key={heading} className="rounded-2xl border border-green-200 bg-white p-5 shadow-sm"><Icon className="text-green-700" size={24}/><h3 className="mt-3 font-bold text-green-950">{heading}</h3><p className="mt-2 text-sm leading-relaxed text-gray-600">{copy}</p></article>)}
+      </section>
 
-    const matchesSearch =
-      toxin.name.toLowerCase().includes(query) ||
-      toxin.description.toLowerCase().includes(query);
+      <section className="mt-8 rounded-3xl border border-green-100 bg-white p-5 shadow-sm sm:p-7" aria-label="Search pet hazards">
+        <div className="flex flex-wrap items-center justify-between gap-2"><div><h2 className="text-2xl font-bold text-green-950">Explore pet hazards</h2><p className="mt-1 text-sm text-gray-600">Search by hazard, signs, or prevention advice.</p></div><span className="rounded-full bg-green-100 px-4 py-2 text-sm font-semibold text-green-900">{filtered.length} of {safetyHazards.length} items</span></div>
+        <label htmlFor="safety-search" className="mt-5 block text-sm font-bold text-green-950">Search this guide</label>
+        <div className="relative mt-2"><Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-green-700" size={20}/><input id="safety-search" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Try chocolate, lilies, weakness, medication..." className="w-full rounded-xl border border-green-200 py-3 pl-12 pr-4 outline-none focus:border-green-700 focus:ring-2 focus:ring-green-200" /></div>
+        <div className="mt-5 grid gap-4 md:grid-cols-2"><div><p className="mb-2 text-sm font-bold text-green-950">Pet type</p><div className="flex flex-wrap gap-2">{speciesOptions.map(s=><button type="button" key={s} aria-pressed={species===s} onClick={()=>setSpecies(s)} className={`rounded-full px-4 py-2 text-sm font-semibold transition ${species===s?'bg-green-800 text-white':'bg-green-50 text-green-900 hover:bg-green-100'}`}>{s==='All'?'All pets':s}</button>)}</div></div><div><p className="mb-2 text-sm font-bold text-green-950">Category</p><div className="flex flex-wrap gap-2">{categories.map(c=><button type="button" key={c} aria-pressed={category===c} onClick={()=>setCategory(c)} className={`rounded-full px-3 py-2 text-sm font-semibold transition ${category===c?'bg-green-800 text-white':'bg-green-50 text-green-900 hover:bg-green-100'}`}>{c}</button>)}</div></div></div>
+      </section>
 
-    const matchesPet =
-      petFilter === "All" ||
-      toxin.pets.includes(petFilter);
+      <section className="mt-8" aria-labelledby="hazard-results">
+        <div className="flex items-start justify-between gap-4"><div><h2 id="hazard-results" className="text-2xl font-bold text-green-950">Common hazards & prevention</h2><p className="mt-1 max-w-3xl text-sm text-gray-600">An item not listed here—or not listed for a particular species—is not necessarily safe. Toxicity depends on the substance and circumstances.</p></div></div>
+        {filtered.length===0 ? <div className="mt-5 rounded-2xl bg-white p-9 text-center"><p className="font-semibold">No matching items found.</p><button type="button" onClick={()=>{setQuery('');setSpecies('All');setCategory('All');}} className="mt-3 rounded-lg bg-green-800 px-5 py-2 font-semibold text-white">Clear filters</button></div> :
+          <div className="mt-5 grid items-start gap-5 md:grid-cols-2">{filtered.map(h => <article key={h.id} className="self-start overflow-hidden rounded-2xl border border-[#b7d8bf] bg-white p-5 shadow-sm transition-shadow hover:shadow-md sm:p-6">
+            <div className="flex items-start gap-3"><span className="rounded-xl bg-green-50 p-3 text-green-800"><AlertTriangle size={22} aria-hidden="true"/></span><div className="min-w-0"><p className="text-xs font-bold uppercase tracking-wider text-green-700">{h.category}</p><h3 className="mt-1 text-xl font-bold text-green-950">{h.name}</h3><p className="mt-1 text-xs text-gray-500">Potential concern for: {h.pets.join(' & ')}</p></div></div>
+            <p className="mt-4 leading-relaxed text-gray-700">{h.summary}</p>
+            <button type="button" aria-expanded={expanded===h.id} onClick={()=>setExpanded(prev=>prev===h.id?null:h.id)} className="mt-4 inline-flex items-center gap-2 rounded-xl bg-green-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800">{expanded===h.id?'Hide details':'View details'}<ChevronDown size={18} className={expanded===h.id?'rotate-180 transition-transform':'transition-transform'}/></button>
+            {expanded===h.id && <div className="mt-4 space-y-4 border-t border-green-100 pt-4 text-sm leading-relaxed"><div><h4 className="font-bold text-green-950">Possible warning signs</h4><p className="mt-1 text-gray-700">{h.signs}</p></div><div><h4 className="font-bold text-green-950">How to help prevent exposure</h4><p className="mt-1 text-gray-700">{h.prevention}</p></div><div className="rounded-xl bg-amber-50 p-4"><h4 className="font-bold text-amber-900">If exposure may have happened</h4><p className="mt-1 text-amber-950">{h.action}</p></div></div>}
+          </article>)}</div>}
+      </section>
 
-    const matchesCategory =
-      category === "All" ||
-      toxin.category === category;
-
-    return matchesSearch && matchesPet && matchesCategory;
-  });
-
-  return (
-    <main className="min-h-screen bg-green-50 px-5 py-10 text-gray-800">
-      <div className="mx-auto max-w-6xl">
-
-        {/* PAGE HEADER */}
-        <section className="mb-8">
-          <span className="font-semibold text-green-700">
-            🐾 PET SAFETY & WELLNESS
-          </span>
-
-          <h1 className="mt-3 text-4xl font-bold text-green-900">
-            Safety & Toxins Guide
-          </h1>
-
-          <p className="mt-3 max-w-3xl text-gray-600">
-            Learn about common foods, plants, and medicines
-            that may be dangerous to dogs and cats.
-          </p>
-        </section>
-
-        {/* EMERGENCY REMINDER */}
-        <section
-          role="alert"
-          className="mb-8 rounded-2xl border border-red-200 bg-red-50 p-6"
-        >
-          <h2 className="text-xl font-bold text-red-800">
-            🚨 Suspect Your Pet Was Poisoned?
-          </h2>
-
-          <p className="mt-3 text-red-700">
-            Contact a veterinarian or emergency animal
-            hospital immediately. Do not wait for symptoms
-            to appear. Do not induce vomiting or give
-            medicines or home remedies unless a veterinary
-            professional instructs you to do so.
-          </p>
-
-          <a
-            href="https://www.google.com/maps/search/?api=1&query=emergency+veterinary+clinic"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-5 inline-block rounded-xl bg-red-600 px-6 py-3 font-semibold text-white hover:bg-red-700"
-          >
-            📍 Search Veterinary Clinics
-          </a>
-        </section>
-
-        {/* SEARCH AND FILTER SECTION */}
-        <section className="rounded-3xl bg-white p-7 shadow-sm">
-          <h2 className="text-2xl font-bold text-green-900">
-            Explore Pet Safety Information
-          </h2>
-
-          <p className="mt-2 text-gray-600">
-            Search by substance name or filter by pet type
-            and category.
-          </p>
-
-          {/* SEARCH BAR */}
-          <div className="mt-6">
-            <label
-              htmlFor="toxinSearch"
-              className="font-semibold text-green-900"
-            >
-              Search for a substance
-            </label>
-
-            <input
-              id="toxinSearch"
-              type="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search chocolate, grapes, lilies..."
-              className="mt-2 w-full rounded-xl border border-gray-300 px-5 py-4 outline-none focus:border-green-600"
-            />
-          </div>
-
-          {/* PET FILTER */}
-          <div className="mt-6">
-            <h3 className="font-semibold text-green-900">
-              Pet Type
-            </h3>
-
-            <div className="mt-3 flex flex-wrap gap-3">
-              {["All", "Dog", "Cat"].map((pet) => (
-                <button
-                  key={pet}
-                  type="button"
-                  aria-pressed={petFilter === pet}
-                  onClick={() => setPetFilter(pet)}
-                  className={`rounded-full px-6 py-3 font-semibold transition ${
-                    petFilter === pet
-                      ? "bg-green-700 text-white"
-                      : "bg-green-50 text-green-800 hover:bg-green-100"
-                  }`}
-                >
-                  {pet === "Dog"
-                    ? "🐶 Dog"
-                    : pet === "Cat"
-                    ? "🐱 Cat"
-                    : "All Pets"}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* CATEGORY FILTER */}
-          <div className="mt-6">
-            <h3 className="font-semibold text-green-900">
-              Categories
-            </h3>
-
-            <div className="mt-3 flex flex-wrap gap-2">
-              {categories.map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  aria-pressed={category === item}
-                  onClick={() => setCategory(item)}
-                  className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
-                    category === item
-                      ? "bg-green-700 text-white"
-                      : "bg-gray-100 text-gray-700 hover:bg-green-100"
-                  }`}
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* RESULTS */}
-        <section className="mt-8">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-2xl font-bold text-green-900">
-              Common Pet Hazards
-            </h2>
-
-            <span className="rounded-full bg-green-100 px-4 py-2 text-sm font-semibold text-green-800">
-              {filteredToxins.length} Results
-            </span>
-          </div>
-
-          <p className="mb-5 text-sm text-gray-600">
-            This is a limited educational list, not a
-            complete poison database. A substance not
-            listed for a species is not necessarily safe.
-          </p>
-
-          {filteredToxins.length === 0 ? (
-            <div className="rounded-2xl bg-white p-10 text-center shadow-sm">
-              <p className="text-lg font-semibold text-gray-700">
-                No matching items found
-              </p>
-
-              <p className="mt-2 text-gray-500">
-                Try a different search term or filter.
-                If an exposure occurred, contact a veterinarian
-                regardless of search results.
-              </p>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setSearch("");
-                  setPetFilter("All");
-                  setCategory("All");
-                }}
-                className="mt-5 rounded-xl bg-green-700 px-6 py-3 font-semibold text-white"
-              >
-                Reset Filters
-              </button>
-            </div>
-          ) : (
-            <div className="grid gap-5 md:grid-cols-2">
-              {filteredToxins.map((toxin) => {
-                const expanded = expandedId === toxin.id;
-
-                return (
-                  <article
-                    key={toxin.id}
-                    className="rounded-2xl border border-green-100 bg-white p-6 shadow-sm"
-                  >
-                    <div className="flex items-start gap-4">
-                      <div className="rounded-xl bg-green-50 p-4 text-4xl">
-                        <HazardIcon symbol={toxin.icon} />
-                      </div>
-
-                      <div>
-                        <span className="text-xs font-semibold uppercase tracking-wide text-green-700">
-                          {toxin.category}
-                        </span>
-
-                        <h3 className="mt-1 text-xl font-bold text-green-900">
-                          {toxin.name}
-                        </h3>
-
-                        <p className="mt-1 text-sm text-gray-500">
-                          Known concern for:{" "}
-                          {toxin.pets.join(" & ")}
-                        </p>
-                      </div>
-                    </div>
-
-                    <p className="mt-5 text-gray-600">
-                      {toxin.description}
-                    </p>
-
-                    <button
-                      type="button"
-                      aria-expanded={expanded}
-                      onClick={() =>
-                        setExpandedId(
-                          expanded ? null : toxin.id
-                        )
-                      }
-                      className="mt-6 rounded-xl bg-green-700 px-5 py-3 font-semibold text-white hover:bg-green-800"
-                    >
-                      {expanded
-                        ? "Hide Details ↑"
-                        : "View Details →"}
-                    </button>
-
-                    {expanded && (
-                      <div className="mt-5 space-y-4 border-t border-gray-200 pt-5">
-                        <div>
-                          <h4 className="font-bold text-green-900">
-                            Potential Health Effects
-                          </h4>
-
-                          <p className="mt-2 text-sm text-gray-600">
-                            {toxin.effects}
-                          </p>
-                        </div>
-
-                        <div>
-                          <h4 className="font-bold text-green-900">
-                            Prevention
-                          </h4>
-
-                          <p className="mt-2 text-sm text-gray-600">
-                            {toxin.prevention}
-                          </p>
-                        </div>
-
-                        <div className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">
-                          If exposure is suspected,
-                          contact a veterinarian promptly.
-                          Do not attempt home treatment.
-                        </div>
-                      </div>
-                    )}
-                  </article>
-                );
-              })}
-            </div>
-          )}
-        </section>
-
-        {/* EDUCATIONAL REFERENCES */}
-        <section className="mt-10 rounded-3xl bg-white p-7 shadow-sm">
-          <h2 className="text-2xl font-bold text-green-900">
-            Educational References
-          </h2>
-
-          <p className="mt-3 text-gray-600">
-            Learn more from established veterinary
-            and animal safety organizations.
-          </p>
-
-          <div className="mt-5 flex flex-col gap-3">
-            <a
-              href="https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-green-700 underline"
-            >
-              ASPCA — Foods to Avoid Feeding Pets
-            </a>
-
-            <a
-              href="https://www.fda.gov/animal-veterinary/animal-health-literacy/potentially-dangerous-items-your-pet"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-green-700 underline"
-            >
-              FDA — Potentially Dangerous Items for Pets
-            </a>
-
-            <a
-              href="https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/common-cat-hazards-0"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-green-700 underline"
-            >
-              Cornell University — Common Cat Hazards
-            </a>
-          </div>
-
-          <p className="mt-6 text-sm text-gray-500">
-            Educational use only. This guide is not
-            comprehensive and does not replace veterinary
-            care or professional toxicology advice.
-          </p>
-        </section>
-
-      </div>
-    </main>
-  );
+      <section className="mt-9 rounded-3xl border border-green-200 bg-white p-6 sm:p-8"><div className="flex items-center gap-2"><BookOpen size={23} className="text-green-700"/><h2 className="text-xl font-bold text-green-950">Further reading & references</h2></div><p className="mt-2 text-sm text-gray-600">Explore veterinary and animal-safety resources for more detail. This guide is not exhaustive.</p><ul className="mt-4 grid gap-3 md:grid-cols-2">{safetyReferences.map(r=><li key={r.url}><a className="inline-flex items-start gap-1 text-sm font-semibold text-green-800 underline-offset-4 hover:underline" target="_blank" rel="noopener noreferrer" href={r.url}>{r.name}<ArrowUpRight size={15}/></a></li>)}</ul></section>
+    </div>
+  </main>;
 }
-
-export default SafetyToxins;

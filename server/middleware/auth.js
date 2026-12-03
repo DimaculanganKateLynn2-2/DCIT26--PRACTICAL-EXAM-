@@ -76,7 +76,7 @@ function enforceOrigin(req, res, next) {
 }
 
 function isAllowedOrigin(origin) {
-  const configuredOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
+  const configuredOrigin = process.env.CLIENT_ORIGIN?.trim().replace(/\/+$/, '') || 'http://localhost:5173';
   if (origin === configuredOrigin || origin === 'http://localhost:5173') return true;
   if (typeof origin !== 'string') return false;
 

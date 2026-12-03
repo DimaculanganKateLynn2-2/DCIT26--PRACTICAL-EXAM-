@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { CircleAlert, KeyRound, Save, Trash2, UserRound } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { permanentlyDeleteAccount, saveAccountName, updateAccountPassword } from '../services/accountApi';
+import { createAccountRecoveryCode, permanentlyDeleteAccount, saveAccountName, updateAccountPassword } from '../services/accountApi';
 
 const fieldStyle = 'mt-2 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-green-700 focus:outline-none';
 
@@ -16,6 +16,10 @@ export default function AccountSettings() {
   const [repeat, setRepeat] = useState('');
   const [passwordBusy, setPasswordBusy] = useState(false);
   const [passwordError, setPasswordError] = useState('');
+  const [recoveryPassword, setRecoveryPassword] = useState('');
+  const [recoveryCode, setRecoveryCode] = useState('');
+  const [recoveryBusy, setRecoveryBusy] = useState(false);
+  const [recoveryError, setRecoveryError] = useState('');
   const [deletePassword, setDeletePassword] = useState('');
   const [deleteText, setDeleteText] = useState('');
   const [deleteBusy, setDeleteBusy] = useState(false);
@@ -42,6 +46,18 @@ export default function AccountSettings() {
       if (result.signedOut) endLocalSession(); // Requires fresh login after password change.
     } catch (error) { setPasswordError(error.message); }
     finally { setPasswordBusy(false); }
+  }
+
+  async function generateRecoveryCode(event) {
+    event.preventDefault();
+    setRecoveryError('');
+    setRecoveryBusy(true);
+    try {
+      const { code } = await createAccountRecoveryCode(recoveryPassword);
+      setRecoveryCode(code);
+      setRecoveryPassword('');
+    } catch (error) { setRecoveryError(error.message); }
+    finally { setRecoveryBusy(false); }
   }
 
   async function deleteMyAccount(event) {
@@ -86,6 +102,26 @@ export default function AccountSettings() {
           {passwordError && <p role="alert" className="text-sm text-red-700">{passwordError}</p>}
           <button type="submit" disabled={passwordBusy} className="rounded-xl border border-green-700 px-5 py-3 font-semibold text-green-900 hover:bg-green-50 disabled:opacity-60">{passwordBusy ? 'Updating...' : 'Update Password'}</button>
         </form>
+      </section>
+
+      <section className="mt-5 rounded-3xl border border-green-100 bg-white p-6 shadow-sm sm:p-7">
+        <h2 className="flex items-center gap-2 text-xl font-bold text-green-900"><KeyRound size={22} /> Password Recovery Code</h2>
+        <p className="mt-2 text-sm text-gray-600">Save a one-time code to reset your password without email. Generating a new code replaces your previous one.</p>
+        <form onSubmit={generateRecoveryCode} className="mt-5 space-y-4">
+          <div>
+            <label htmlFor="recovery-current-password" className="font-semibold">Current password</label>
+            <input id="recovery-current-password" type="password" autoComplete="current-password" required maxLength={128}
+              value={recoveryPassword} onChange={event => setRecoveryPassword(event.target.value)} className={fieldStyle} />
+          </div>
+          {recoveryError && <p role="alert" className="text-sm text-red-700">{recoveryError}</p>}
+          <button type="submit" disabled={recoveryBusy} className="rounded-xl border border-green-700 px-5 py-3 font-semibold text-green-900 hover:bg-green-50 disabled:opacity-60">
+            {recoveryBusy ? 'Generating...' : 'Generate recovery code'}
+          </button>
+        </form>
+        {recoveryCode && <div className="mt-4 rounded-lg bg-green-50 p-3 text-sm text-green-900">
+          <p role="status">Save this code now. You can use it once from Forgot password.</p>
+          <code className="mt-2 block select-all break-all font-semibold">{recoveryCode}</code>
+        </div>}
       </section>
 
       <section className="mt-5 rounded-3xl border border-red-200 bg-white p-6 shadow-sm sm:p-7">

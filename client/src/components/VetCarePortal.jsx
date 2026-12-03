@@ -1,9 +1,8 @@
 import { useEffect, useState, useRef } from 'react';
+import PublicMarketingPage, { PublicMarketingHeader, PublicMarketingFooter } from './PublicMarketing';
 import VetCareIcon from './VetCareIcon';
 import { useAuth } from '../context/AuthContext';
-import MyPets from '../pages/MyPets';
 import SymptomChecker from '../pages/SymptomChecker';
-import HealthHistory from '../pages/HealthHistory';
 import SafetyToxins from '../pages/SafetyToxins';
 import Dashboard from '../pages/Dashboard';
 import AIPetAssistant from '../pages/AIPetAssistant';
@@ -11,10 +10,13 @@ import { hasGuestChat } from '../services/guestChat';
 import { PawPrint, ClipboardList, ShieldCheck, MessageCircle } from 'lucide-react';
 import NearbyVetClinics from '../pages/NearbyVetClinics';
 import AccountSettings from '../pages/AccountSettings';
+import PasswordRecovery from '../pages/PasswordRecovery';
 import { UserRound, ChevronDown, LogOut } from 'lucide-react';
+import PetManagement from '../pages/PetManagement';
+import CareManager from '../pages/CareManager';
 
-const publicPages = ['Home', 'About Us', 'Services', 'How It Works', 'Safety & Toxins', 'AI Pet Assistant'];
-const privatePages = ['Dashboard', 'My Pets', 'Symptom Assessment', 'AI Pet Assistant', 'Health History', 'Safety & Toxins', 'Nearby Veterinary Clinics'];
+
+const privatePages = ['Dashboard', 'My Pets', 'Symptom Assessment', 'AI Pet Assistant', 'Safety & Toxins', 'Nearby Veterinary Clinics'];
 
 function Brand({ onClick }) {
   return (
@@ -88,6 +90,10 @@ function AuthScreen({ mode, onChangeMode }) {
               <input type="checkbox" checked={showPassword} onChange={event => setShowPassword(event.target.checked)} />
               Show password
             </label>
+            {mode === 'Login' && (
+              <button type="button" onClick={() => { setError(''); onChangeMode('Forgot Password'); }}
+                className="mt-3 text-sm font-semibold text-green-800 underline underline-offset-4 hover:text-green-950">Forgot password?</button>
+            )}
             {mode === 'Register' && <p className="mt-2 text-xs text-gray-500">Minimum 12 characters. Use a unique password.</p>}
           </div>
           {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
@@ -95,103 +101,30 @@ function AuthScreen({ mode, onChangeMode }) {
             {busy ? 'Please wait…' : mode === 'Register' ? 'Create account' : 'Login'}
           </button>
         </form>
-        <p className="mt-5 text-xs text-gray-500">Academic prototype. Use synthetic/demo data until deployment is fully security-reviewed.</p>
+        <p className="mt-5 text-xs text-gray-500">Protect your account credentials and avoid entering sensitive details in AI conversations.</p>
       </section>
     </main>
   );
 }
 
 function PublicPage({ page, goTo, onGuestShortcut }) {
+  if (page === 'Forgot Password') {
+    return <PasswordRecovery onBack={() => goTo('Login')} />;
+  }
   if (page === 'Login' || page === 'Register') {
     return <AuthScreen mode={page} onChangeMode={goTo} />;
   }
   if (page === 'Safety & Toxins') return <SafetyToxins />;
-  if (page === 'AI Pet Assistant') return <AIPetAssistant onLogin={() => onGuestShortcut('AI Pet Assistant', true)} />;
-  if (page === 'About Us') return (
-    <section className="mx-auto max-w-4xl px-5 py-14">
-      <h1 className="text-4xl font-bold text-green-900">About VetCare Meadow</h1>
-      <p className="mt-5 text-lg text-gray-700">VetCare Meadow is an academic web application for pet profile management, owner-reported health observations, and educational guidance for dog and cat owners.</p>
-      <p className="mt-4 text-gray-600">The platform does not replace veterinary diagnosis or treatment. AI guidance is educational, and veterinary clinic search is available to registered users.</p>
-    </section>
-  );
-  if (page === 'Services') return (
-    <section className="mx-auto max-w-5xl px-5 py-14">
-      <h1 className="text-4xl font-bold text-green-900">Our Services</h1>
-      <p className="mt-3 text-gray-600">Start with these working features. AI-assisted symptom guidance and general pet-care questions are available after login; clinic map search is available after login.</p>
-      <div className="mt-8 grid gap-4 md:grid-cols-2">
-        {[['paw', 'Pet Profile Management', 'Create, update, and organize multiple pets.'], ['stethoscope', 'AI Symptom Assessment', 'Record observations and request educational AI guidance.'], ['bot', 'AI Pet Assistant', 'Ask general educational dog and cat care questions.'], ['clipboard', 'Health History', 'Save and revisit the observations associated with each pet.'], ['shield', 'Safety & Toxins', 'Browse educational safety information and warning signs.']].map(([icon, title, detail]) => (
-          <div key={title} className="rounded-2xl bg-white p-6 shadow-sm">
-            <span className="vetcare-feature-icon"><VetCareIcon name={icon} size={25} /></span>
-            <h2 className="mt-3 text-xl font-bold text-green-900">{title}</h2>
-            <p className="mt-2 text-gray-600">{detail}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-  if (page === 'How It Works') return (
-    <section className="mx-auto max-w-4xl px-5 py-14">
-      <h1 className="text-4xl font-bold text-green-900">How It Works</h1>
-      <ol className="mt-7 space-y-4">
-        {[
-          'Create an account or log in.',
-          'Register your dog or cat in My Pets.',
-          'Select your registered pet and record observed symptoms.',
-          'Review your observations, request optional Gemini AI guidance, and read safety warnings.',
-          'Save the observation and see it in Health History.',
-        ].map((text, index) => <li key={text} className="rounded-2xl bg-white p-5 text-gray-700 shadow-sm"><strong className="mr-2 text-green-800">{index + 1}.</strong> {text}</li>)}
-      </ol>
-    </section>
-  );
-  return (
-    <main>
-      <section className="vetcare-home-hero bg-gradient-to-br from-green-50 to-emerald-100 px-5 py-16 sm:py-20">
-        <div className="mx-auto max-w-5xl vetcare-hero-grid">
-          <div className="vetcare-hero-copy">
-          <p className="flex items-center gap-2 font-bold text-green-700"><VetCareIcon name="paw" size={18} /> PET HEALTH & WELLNESS</p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-extrabold leading-tight text-green-950 sm:text-6xl">Every little paw deserves thoughtful care.</h1>
-          <p className="mt-5 max-w-2xl text-lg text-green-900/80">Organize pet profiles, keep a history of your observations, and explore educational pet safety information in one place.</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <button onClick={() => goTo('Register')} className="inline-flex items-center gap-2 rounded-xl bg-green-700 px-6 py-3 font-bold text-white hover:bg-green-800">Get Started <VetCareIcon name="arrow" size={17} /></button>
-            <button onClick={() => goTo('How It Works')} className="rounded-xl border border-green-700 bg-white px-6 py-3 font-semibold text-green-900 hover:bg-green-50">How It Works</button>
-          </div>
-          </div>
-          <figure className="vetcare-hero-photo">
-            <img
-              src="https://images.pexels.com/photos/28852102/pexels-photo-28852102/free-photo-of-dog-and-cat-standing-together-in-nature.jpeg?auto=compress&dpr=1&h=750&w=1260"
-              alt="Real photograph of a dog and a cat standing outdoors together"
-              loading="lazy"
-              decoding="async"
-              onError={(event) => { event.currentTarget.style.visibility = 'hidden'; }}
-            />
-            <figcaption>Photo: Alex Jaison / Pexels</figcaption>
-          </figure>
-        </div>
-      </section>
-      <section className="mx-auto grid max-w-5xl gap-4 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4" aria-label="Guest shortcuts for pet owners">
-        {[
-          { title: 'Multiple Pets', description: 'Manage your dogs and cats.', destination: 'My Pets', Icon: PawPrint, locked: true },
-          { title: 'Observation History', description: 'Keep and review health observations.', destination: 'Health History', Icon: ClipboardList, locked: true },
-          { title: 'Safety First', description: 'Learn about common pet hazards.', destination: 'Safety & Toxins', Icon: ShieldCheck, locked: false },
-          { title: 'AI Pet Assistant', description: 'Ask general questions without logging in.', destination: 'AI Pet Assistant', Icon: MessageCircle, locked: false },
-        ].map(({ title, description, destination, Icon, locked }) => (
-          <button key={title} type="button" onClick={() => onGuestShortcut(destination)}
-            aria-label={locked ? `Log in to open ${title}` : `Open ${title}`}
-            className="group flex h-full min-h-44 flex-col items-start rounded-2xl border border-green-100 bg-white p-6 text-left shadow-sm transition duration-150 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 motion-reduce:transform-none">
-            <span className="rounded-xl bg-green-50 p-3 text-green-800"><Icon size={26} aria-hidden="true" /></span>
-            <span className="mt-5 text-xl font-bold text-green-900">{title}</span>
-            <span className="mt-2 text-sm text-gray-600">{description}</span>
-            <span className="mt-auto pt-3 text-xs font-semibold text-green-700">{locked ? 'Login required' : 'Open feature'} →</span>
-          </button>
-        ))}
-      </section>
-    </main>
-  );
+  if (page === 'Nearby Veterinary Clinics') return <NearbyVetClinics onLoginToSave={() => onGuestShortcut('Vet Contacts', true)} />;
+  if (page === 'AI Pet Assistant') return <AIPetAssistant onLogin={() => onGuestShortcut('AI Pet Assistant', true)} onFindClinic={() => onGuestShortcut('Nearby Veterinary Clinics')} />;
+  return <PublicMarketingPage page={page} goTo={goTo} onGuestShortcut={onGuestShortcut} />;
+
 }
 
 export default function VetCarePortal() {
-  const { user, loading, logout } = useAuth();
+  const { user, loading, logout, endLocalSession } = useAuth();
   const [page, setPage] = useState('Home');
+  const [resetToken, setResetToken] = useState(() => new URLSearchParams(window.location.search).get('reset_token'));
   const [logoutBusy, setLogoutBusy] = useState(false);
   const [logoutError, setLogoutError] = useState('');
 
@@ -223,7 +156,7 @@ export default function VetCarePortal() {
   }, [accountIdentity]);
 
   function handleGuestShortcut(destination, requireLogin = false) {
-    if (!requireLogin && (destination === 'Safety & Toxins' || destination === 'AI Pet Assistant')) {
+    if (!requireLogin && (destination === 'Safety & Toxins' || destination === 'AI Pet Assistant' || destination === 'Nearby Veterinary Clinics')) {
       setPage(destination);
       return;
     }
@@ -239,25 +172,37 @@ export default function VetCarePortal() {
     finally { setLogoutBusy(false); }
   }
 
+  function clearResetLink() {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('reset_token');
+    window.history.replaceState(window.history.state, '', url);
+  }
+
+  function handleResetSuccess() {
+    clearResetLink();
+    endLocalSession();
+  }
+
+  function leaveReset() {
+    clearResetLink();
+    setResetToken(null);
+    setPage(user ? 'Dashboard' : 'Login');
+  }
+
   if (loading) return <main role="status" className="min-h-screen bg-green-50 px-5 py-24 text-center font-semibold text-green-900">Loading VetCare Meadow...</main>;
+
+  if (resetToken !== null) return (
+    <div className="min-h-screen bg-green-50 text-gray-800">
+      <PasswordRecovery resetToken={resetToken} onResetSuccess={handleResetSuccess} onBack={leaveReset}
+        backLabel={user ? 'Back to dashboard' : 'Back to Login'} />
+    </div>
+  );
 
   if (!user) return (
     <div className="min-h-screen bg-green-50 text-gray-800">
-      <header className="border-b border-green-100 bg-white">
-        <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4" aria-label="Public navigation">
-          <Brand onClick={() => setPage('Home')} />
-          <div className="flex flex-wrap items-center gap-2">
-            {publicPages.map(item => (
-              <button key={item} type="button" onClick={() => setPage(item)} aria-current={page === item ? 'page' : undefined}
-                className={`rounded-lg px-3 py-2 text-sm font-semibold ${page === item ? 'bg-green-100 text-green-900' : 'text-gray-700 hover:bg-green-50'}`}>{item}</button>
-            ))}
-            <button onClick={() => setPage('Login')} className="rounded-lg border border-green-700 px-4 py-2 text-sm font-bold text-green-800">Login</button>
-            <button onClick={() => setPage('Register')} className="rounded-lg bg-green-700 px-4 py-2 text-sm font-bold text-white">Sign Up</button>
-          </div>
-        </nav>
-      </header>
+      <PublicMarketingHeader page={page} onNavigate={setPage} />
       <PublicPage page={page} goTo={setPage} onGuestShortcut={handleGuestShortcut} />
-      <footer className="border-t border-green-100 bg-white px-5 py-6 text-center text-sm text-gray-600">VetCare Meadow · Educational student prototype · Not a substitute for veterinary care.</footer>
+      <PublicMarketingFooter onNavigate={setPage} onGuestShortcut={handleGuestShortcut} />
     </div>
   );
 
@@ -285,14 +230,25 @@ export default function VetCarePortal() {
       </header>
       {logoutError && <p role="alert" className="bg-red-50 px-5 py-2 text-center text-red-800">{logoutError}</p>}
       {page === 'Dashboard' && <Dashboard user={user} onNavigate={setPage} />}
-      {page === 'My Pets' && <MyPets />}
-      {page === 'Symptom Assessment' && <SymptomChecker />}
-      {page === 'AI Pet Assistant' && <AIPetAssistant />}
-      {page === 'Nearby Veterinary Clinics' && <NearbyVetClinics />}
-      {page === 'Health History' && <HealthHistory />}
-      {page === 'Safety & Toxins' && <SafetyToxins />}
-      {page === 'My Account' && <AccountSettings />}
-      <footer className="border-t border-green-100 bg-white px-5 py-5 text-center text-sm text-gray-600">VetCare Meadow · Academic prototype · Observations are not veterinary diagnoses.</footer>
+
+        {page === 'My Pets' && <PetManagement onNavigate={setPage} onAssessSymptoms={() => setPage('Symptom Assessment')} />}
+        {page === 'Symptom Assessment' && <SymptomChecker />}
+        {page === 'AI Pet Assistant' && <AIPetAssistant onFindClinic={() => setPage('Nearby Veterinary Clinics')} />}
+        {page === 'Nearby Veterinary Clinics' && <NearbyVetClinics onGoToContacts={() => setPage('Vet Contacts')} />}
+        {page === 'Health History' && <PetManagement key="history" initialTab="history" onNavigate={setPage} onAssessSymptoms={() => setPage('Symptom Assessment')} />}
+        {page === 'Safety & Toxins' && <SafetyToxins />}
+        {page === 'My Account' && <AccountSettings />}
+
+        {page === 'Vet Contacts' && <CareManager kind="contacts" onNavigate={setPage} />}
+
+        {/* Other legacy navigation aliases still open their tabs within My Pets. */}
+        {['Treatments', 'Appointments', 'Weight History'].includes(page) && (
+          <PetManagement key={page} initialTab={{ Treatments: 'treatments', Appointments: 'appointments', 'Weight History': 'weights', 'Vet Contacts': 'contacts' }[page]}
+            onNavigate={setPage} onAssessSymptoms={() => setPage('Symptom Assessment')} />
+        )}
+
+
+      <footer className="border-t border-green-100 bg-white px-5 py-5 text-center text-sm text-gray-600">VetCare Meadow · Pet health information & records · AI guidance is not a veterinary diagnosis.</footer>
     </div>
   );
 }

@@ -105,10 +105,10 @@ export default function SymptomChecker() {
     try {
       if (aiDraft?.draftId) {
         await saveAiAssessment(aiDraft.draftId);
-        setSuccess('AI assessment and owner-reported observations saved to Health History.');
+        setSuccess('Assessment and observations saved under My Pets → Health History.');
       } else {
         await createHealthRecord({ petId: review.petId, symptoms: review.symptoms, duration: review.duration, notes: review.notes });
-        setSuccess('Observations saved without AI guidance. You can review them in Health History.');
+        setSuccess('Observations saved without AI guidance. Review them under My Pets → Health History.');
       }
       setSaved(true);
     } catch (err) { setError(err.message || 'Could not save the record.'); }
@@ -163,7 +163,7 @@ export default function SymptomChecker() {
       <div className="mt-5 space-y-2"><p><strong>Pet:</strong> {review.pet.name} ({review.pet.species})</p><p><strong>Duration:</strong> {review.duration}</p><ul className="list-inside list-disc">{review.symptoms.map(s => <li key={s}>{s} — {review.severityBySymptom[s]}</li>)}</ul>{review.notes && <p className="whitespace-pre-wrap break-words"><strong>Notes:</strong> {review.notes}</p>}</div>
       {review.emergencyFlag && <div role="alert" className="mt-5 rounded-xl bg-red-50 p-4 font-semibold text-red-800">🚨 Emergency sign reported: seek immediate veterinary attention. AI is not needed first.</div>}
       <div className="mt-6 rounded-xl border border-gray-200 p-4">
-        <label className="flex items-start gap-3 text-sm"><input type="checkbox" checked={consent} disabled={formBusy} onChange={e => setConsent(e.target.checked)} className="mt-1" /><span>I consent to sending this demo pet profile and symptom information to Google's Gemini API to generate educational guidance. I understand free-tier data may be used to improve Google's services. I will not include real personal or sensitive data.</span></label>
+        <label className="flex items-start gap-3 text-sm"><input type="checkbox" checked={consent} disabled={formBusy} onChange={e => setConsent(e.target.checked)} className="mt-1" /><span>I consent to sending this pet profile and symptom information to Google's Gemini API to generate educational guidance. I understand free-tier data may be used to improve Google's services. I will not include real personal or sensitive data.</span></label>
         <button type="button" disabled={!consent || formBusy || saved} onClick={generateGuidance} className="mt-4 w-full rounded-xl bg-green-700 px-5 py-4 font-bold text-white hover:bg-green-800 disabled:opacity-50">{busyAi ? 'Generating guidance...' : aiDraft ? 'Regenerate AI Guidance' : '✨ Generate AI Guidance'}</button>
         <p className="mt-2 text-xs text-gray-500">AI requests use the free-tier model set by your server administrator. Limited requests; no automatic paid fallback.</p>
       </div>

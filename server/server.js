@@ -13,6 +13,7 @@ const aiRoutes = require('./routes/aiRoutes');
 const publicPetAssistantRoutes = require('./routes/publicPetAssistantRoutes');
 const petChatRoutes = require('./routes/petChatRoutes');
 const clinicRoutes = require('./routes/clinicRoutes');
+const careRoutes = require('./routes/careRoutes');
 const path = require('node:path');
 
 const app = express();
@@ -23,7 +24,7 @@ app.use(cors({
   origin: (origin, callback) => callback(null, isAllowedOrigin(origin)),
   credentials: true,
 }));
-app.use(express.json({ limit: '16kb' }));
+app.use(express.json({ limit: '160kb' }));
 app.use(cookieParser());
 app.use(enforceOrigin);
 
@@ -39,7 +40,9 @@ app.use('/api/reports', requireAuth, pdfRoutes);
 app.use('/api/ai', requireAuth, requireCsrf, aiRoutes);
 app.use('/api/public-ai', publicPetAssistantRoutes);
 app.use('/api/pet-chat', requireAuth, requireCsrf, petChatRoutes);
-app.use('/api/clinics', requireAuth, clinicRoutes);
+// Public clinic map endpoints: no login needed; search/route requests are rate-limited in the router.
+app.use('/api/clinics', clinicRoutes);
+app.use('/api/care', requireAuth, requireCsrf, careRoutes);
 if (process.env.NODE_ENV === 'production') {
   const frontendDir = path.join(__dirname, '..', 'client', 'dist');
 
