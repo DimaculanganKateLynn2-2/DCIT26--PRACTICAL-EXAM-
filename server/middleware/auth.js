@@ -68,16 +68,30 @@ function requireCsrf(req, res, next) {
 function enforceOrigin(req, res, next) {
   if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();
   const origin = req.get('Origin');
-  const allowed = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
-  if (origin !== allowed) {
+  if (!isAllowedOrigin(origin)) {
     return res.status(403).json({ message: 'Untrusted request origin.' });
   }
   // Authenticated writes additionally require an unguessable CSRF token.
   next();
 }
 
+function isAllowedOrigin(origin) {
+  const configuredOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
+  if (origin === configuredOrigin || origin === 'http://localhost:5173') return true;
+  if (typeof origin !== 'string') return false;
+
+  try {
+    const url = new URL(origin);
+    return url.protocol === 'https:' && url.hostname.endsWith('.app.github.dev');
+  } catch {
+    return false;
+  }
+}
+
 function clearSessionCookie(res) {
   res.clearCookie(COOKIE, cookieOptions);
 }
 
-module.exports = { createSession, requireAuth, requireCsrf, enforceOrigin, clearSessionCookie };
+module.exports = {
+  createSession, requireAuth, requireCsrf, enforceOrigin, isAllowedOrigin, clearSessionCookie,
+};
